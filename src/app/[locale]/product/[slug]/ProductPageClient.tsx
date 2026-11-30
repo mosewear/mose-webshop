@@ -37,6 +37,7 @@ import { useTranslations, useLocale } from 'next-intl'
 import { Link as LocaleLink } from '@/i18n/routing'
 import { formatBedrag, formatPrice } from '@/lib/format-price'
 import MarketProductPrice from '@/components/MarketProductPrice'
+import { SeasonalOfferNotice } from '@/components/campaign/SeasonalOfferBanner'
 import { useMoseUsPrices } from '@/hooks/useMoseUsPrices'
 import { isTapstitchProduct, matchingSetProductIds } from '@/lib/tapstitch-products'
 import { availableVariant, isMadeToOrderAvailable, variantQuantityLimit, type VariantAvailability } from '@/lib/variant-availability'
@@ -1616,6 +1617,7 @@ export default function ProductPage({ params, instagramSlot, initialProduct, ini
                     )
                   })()}
                 </div>
+                <SeasonalOfferNotice locale={locale} enabled={!usMarketPrice.isUs} />
                 {/* Mobile-only Made-in-Groningen badge sits beneath the price
                     so the title row stays uncluttered on narrow screens. */}
                 <span className="md:hidden inline-flex items-center px-2 py-0.5 bg-black text-white text-[10px] font-bold uppercase tracking-wider mb-1">

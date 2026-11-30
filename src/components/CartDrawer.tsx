@@ -2,6 +2,7 @@
 
 import toast from 'react-hot-toast'
 import MarketProductPrice from '@/components/MarketProductPrice'
+import { SeasonalOfferNotice } from '@/components/campaign/SeasonalOfferBanner'
 import { useMoseCartPrices } from '@/hooks/useMoseCartPrices'
 import { availableVariant, isMadeToOrderAvailable, variantQuantityLimit } from '@/lib/variant-availability'
 import { AVAILABILITY_SELECT } from '@/hooks/useLiveAvailability'
@@ -877,6 +878,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
             {/* Summary - Sticky Bottom (Desktop) / Fixed Bottom (Mobile) */}
             <div className="flex-shrink-0 border-t-2 border-black bg-gray-50 sticky bottom-0">
+              <div className="px-4"><SeasonalOfferNotice locale={locale} enabled={!market.isUs && !promoCode} /></div>
               {/* Desktop Summary */}
               <div className="hidden md:block p-3 space-y-2">
                 {/* Progress to Free Shipping - Enhanced with Progress Bar */}

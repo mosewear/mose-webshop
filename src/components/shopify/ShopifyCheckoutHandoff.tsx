@@ -317,7 +317,7 @@ export function ShopifyCheckoutHandoff() {
           <p className="text-2xl font-bold tabular-nums">{subtotalLabel}</p></div>
           {seasonal && (!promoCode.trim() || isSeasonalCode(promoCode)) && !loyaltyPoints && (
             <p className="mt-3 border-l-2 pl-3 text-sm font-semibold text-gray-900" style={{ borderColor: seasonal.accent }}>
-              {locale === 'en' ? `${seasonal.title.en}. Review your final price on the payment page.` : `${seasonal.title.nl}. Je ziet je definitieve prijs op de betaalpagina.`}
+              {locale === 'en' ? `${seasonal.title.en}: ${seasonal.percent}% off, applied automatically on the payment page. No code needed. Cannot be combined with other discount codes or loyalty points.` : `${seasonal.title.nl}: ${seasonal.percent}% korting, automatisch verrekend op de betaalpagina. Geen code nodig. Niet te combineren met andere kortingscodes of spaarpunten.`}
             </p>
           )}
           <p className="mt-3 text-sm leading-relaxed text-gray-700">{text.final}</p>
