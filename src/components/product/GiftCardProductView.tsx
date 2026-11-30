@@ -23,6 +23,7 @@ import { useCartDrawer } from '@/store/cartDrawer'
 import { formatPrice } from '@/lib/format-price'
 import { BLUR_DATA_URL } from '@/lib/blur-placeholder'
 import TrustpilotWidget from '@/components/TrustpilotWidget'
+import { SeasonalOfferNotice } from '@/components/campaign/SeasonalOfferBanner'
 
 interface GiftCardProductImage {
   id: string
@@ -968,6 +969,7 @@ export default function GiftCardProductView({ product }: GiftCardProductViewProp
                 </div>
               </div>
 
+              <SeasonalOfferNotice locale={locale} />
               {/* Description (desktop inline brief) */}
               {displayDescription ? (
                 <div className="hidden md:block border-t border-b border-gray-200 py-3">
