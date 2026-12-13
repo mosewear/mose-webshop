@@ -262,12 +262,12 @@ describe('shop merchandising and sport collection', () => {
     expect(filterCatalog(items, {...f, collection:'sport', sizes:['M'], colors:['white']}, 'nl').map(p => p.slug)).toEqual(['mose-training-tee'])
   })
   it('curates only recommended results, keeping availability and unknown admin ordering intact', () => {
-    const items = [make('new-unlisted-design', 1, 39), make('mose-denim-zip-jacket', 30, 119), make('boxy-fleece-hoodie', 40, 79), make('future-design', 2, 45)]
-    expect(filterCatalog(items, f, 'nl').map(p => p.slug)).toEqual(['boxy-fleece-hoodie','mose-denim-zip-jacket','new-unlisted-design','future-design'])
+    const items = [make('new-unlisted-design', 1, 39), make('mose-classic-sweater', 30, 119), make('mose-essential-hoodie', 40, 79), make('future-design', 2, 45)]
+    expect(filterCatalog(items, f, 'nl').map(p => p.slug)).toEqual(['mose-essential-hoodie','mose-classic-sweater','new-unlisted-design','future-design'])
     expect(filterCatalog(items, {...f, sort:'price-asc'}, 'nl').map(p => p.base_price)).toEqual([39,45,79,119])
     const unavailable = {...items[2], variants: [{size:'L',color:'Black',stock_quantity:0,is_available:true}]}
     expect(filterCatalog([unavailable, items[0]], f, 'nl')[0].slug).toBe('new-unlisted-design')
     const gift = {...make('gift', 0, 20), is_gift_card:true}
-    expect(filterCatalog([gift, unavailable, items[0]], f, 'nl').map(p => p.slug)).toEqual(['new-unlisted-design','boxy-fleece-hoodie','gift'])
+    expect(filterCatalog([gift, unavailable, items[0]], f, 'nl').map(p => p.slug)).toEqual(['new-unlisted-design','mose-essential-hoodie','gift'])
   })
 })

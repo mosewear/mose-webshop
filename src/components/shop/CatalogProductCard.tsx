@@ -134,7 +134,7 @@ export default function CatalogProductCard({
             sizes={imageSizes ?? "(max-width: 767px) calc((100vw - 40px) / 2), (max-width: 1023px) calc((100vw - 56px) / 2), (max-width: 1279px) calc((100vw - 312px) / 3), 304px"}
             quality={90}
             priority={priority}
-            className="object-cover object-center"
+            className={image.includes('DSC02498-zwart-crop') ? 'object-contain object-center' : 'object-cover object-center'}
             placeholder="blur"
             blurDataURL={BLUR_DATA_URL}
             onError={() => setFailed(true)}

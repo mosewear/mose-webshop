@@ -1,0 +1,176 @@
+{
+  "approved_on": "2026-12-13",
+  "presentation": "One MOSE collection. Supplier references permitted in general terms only. Groningen is the brand origin.",
+  "keep_slugs": [
+    "barrel-pants",
+    "distressed-barrel-jeans",
+    "mose-classic-sweater",
+    "mose-essential-hoodie",
+    "mose-giftcard",
+    "mose-tee",
+    "sunfade-barrel-jeans",
+    "tree-camo-barrel-pants",
+    "vintage-barrel-jeans",
+    "washed-barrel-jeans"
+  ],
+  "archive_slugs": [
+    "boxy-fleece-hoodie",
+    "mose-barrel-sweatpants",
+    "mose-denim-zip-jacket",
+    "mose-fleece-shorts",
+    "mose-fleece-zip-hoodie",
+    "mose-heavy-tee",
+    "mose-midnight-bloom-hoodie",
+    "mose-quarter-zip",
+    "mose-training-pants",
+    "mose-training-shorts",
+    "mose-training-tee",
+    "mose-waffle-tee",
+    "mose-washed-longsleeve",
+    "raglan-longsleeve"
+  ],
+  "primary_defaults": {
+    "mose-essential-hoodie": {
+      "color": "Groen",
+      "image": "DSC06511",
+      "description": "Marlon lachend in groene hoodie",
+      "user_selected": true
+    }
+  },
+  "gallery_selections": [
+    [
+      "Essential Hoodie",
+      "Bruin",
+      [
+        "DSC06752",
+        "DSC06823",
+        "DSC06761",
+        "DSC06832"
+      ],
+      [
+        "Hoofdbeeld",
+        "Extra vooraanzicht",
+        "Detail",
+        "Achterkant"
+      ]
+    ],
+    [
+      "Essential Hoodie",
+      "Zwart",
+      [
+        "DSC06490",
+        "DSC06795",
+        "DSC06483",
+        "DSC06807"
+      ],
+      [
+        "Hoofdbeeld",
+        "Extra vooraanzicht",
+        "Lifestyle",
+        "Achterkant"
+      ]
+    ],
+    [
+      "Essential Hoodie",
+      "Groen",
+      [
+        "DSC06511",
+        "DSC06549",
+        "DSC06834",
+        "DSC06517",
+        "DSC06846"
+      ],
+      [
+        "Hoofdbeeld · Marlon lachend",
+        "Extra vooraanzicht",
+        "Extra vooraanzicht",
+        "Logodetail",
+        "Achterkant"
+      ]
+    ],
+    [
+      "Classic Sweater",
+      "Off White",
+      [
+        "DSC02468",
+        "DSC02446",
+        "DSC02540",
+        "DSC02556"
+      ],
+      [
+        "Hoofdbeeld",
+        "Lifestyle",
+        "Detail",
+        "Logodetail"
+      ]
+    ],
+    [
+      "Classic Sweater",
+      "Zwart",
+      [
+        "DSC02498-zwart-crop",
+        "DSC02512",
+        "DSC02506"
+      ],
+      [
+        "Hoofdbeeld · uitsnede groepsfoto",
+        "Logodetail",
+        "Groepsfoto"
+      ]
+    ],
+    [
+      "MOSE Tee",
+      "Beige",
+      [
+        "DSC02013",
+        "DSC02017",
+        "DSC02293"
+      ],
+      [
+        "Hoofdbeeld",
+        "Logodetail",
+        "Lifestyle duo"
+      ]
+    ],
+    [
+      "MOSE Tee",
+      "Wit",
+      [
+        "DSC02248",
+        "DSC02256",
+        "DSC02263"
+      ],
+      [
+        "Hoofdbeeld · voorkant",
+        "Logodetail",
+        "Achterkant"
+      ]
+    ],
+    [
+      "MOSE Tee",
+      "Zwart",
+      [
+        "DSC02274",
+        "DSC02269",
+        "DSC02300"
+      ],
+      [
+        "Hoofdbeeld",
+        "Extra vooraanzicht",
+        "Achterkant in duo"
+      ]
+    ],
+    [
+      "MOSE Tee",
+      "Groen",
+      [
+        "DSC02327",
+        "DSC02355"
+      ],
+      [
+        "Hoofdbeeld",
+        "Achterkant"
+      ]
+    ]
+  ]
+}

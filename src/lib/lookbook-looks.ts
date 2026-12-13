@@ -2,12 +2,156 @@ import { colorKey, type CatalogProduct } from './catalog-filters'
 
 /** Approved editorial pairings. Product facts, price and photography remain catalogue-owned. */
 export const LOOKBOOK_LOOKS = [
-  { id: 'hoodie-denim', nav: { nl: 'Hoodie & denim', en: 'Hoodie & denim' }, title: { nl: 'Ruim van vorm. Rustig van kleur.', en: 'Relaxed fit. Understated colour.' }, caption: { nl: 'Een boxy hoodie met een ruime jeans. Een sterke combinatie voor iedere dag.', en: 'A boxy hoodie with relaxed jeans. An easy combination for every day.' }, products: [{ slug: 'boxy-fleece-hoodie', color: 'Coffee' }, { slug: 'vintage-barrel-jeans', color: 'Jeans Blue' }] },
-  { id: 'longsleeve-camo', nav: { nl: 'Longsleeve & camo', en: 'Long sleeve & camo' }, title: { nl: 'Contrast dat werkt.', en: 'Contrast that works.' }, caption: { nl: 'De lichte longsleeve houdt de combinatie rustig. De camobroek geeft hem karakter.', en: 'A light long-sleeve tee keeps things simple. Camo trousers add character.' }, products: [{ slug: 'raglan-longsleeve', color: 'White with Black' }, { slug: 'tree-camo-barrel-pants', color: 'Brown Tree Camo' }] },
-  { id: 'tee-barrel', nav: { nl: 'Tee & barrel', en: 'Tee & barrel' }, title: { nl: 'Gewoon een goede tee.', en: 'Just a good tee.' }, caption: { nl: 'Een stevig shirt en een broek met ruimte. Meer hoeft het niet te zijn.', en: 'A substantial tee and trousers with room to move. That’s all you need.' }, products: [{ slug: 'mose-tee', color: 'Beige' }, { slug: 'barrel-pants', color: 'Gray Green' }] },
-  { id: 'washed', nav: { nl: 'Washed', en: 'Washed' }, title: { nl: 'Een gedragen uitstraling.', en: 'A worn-in look.' }, caption: { nl: 'Gewassen tinten en een ontspannen pasvorm. Eenvoudig te combineren.', en: 'Washed colours and a relaxed fit. Easy to put together.' }, products: [{ slug: 'mose-washed-longsleeve', color: 'Black Beauty' }, { slug: 'distressed-barrel-jeans', color: 'Blue' }] },
-  { id: 'waffle-denim', nav: { nl: 'Waffle & denim', en: 'Waffle & denim' }, title: { nl: 'Verschil in structuur.', en: 'A mix of textures.' }, caption: { nl: 'Een wafelshirt naast licht denim. Zachte kleuren met genoeg contrast.', en: 'A waffle tee with light denim. Muted colours with just enough contrast.' }, products: [{ slug: 'mose-waffle-tee', color: 'Coffee' }, { slug: 'sunfade-barrel-jeans', color: 'Light Blue' }] },
-  { id: 'fleece', nav: { nl: 'Fleece', en: 'Fleece' }, title: { nl: 'Comfort voor de hele dag.', en: 'Comfort all day.' }, caption: { nl: 'Een hoodie met rits en een ruime sweatpants. Samen sterk, los net zo makkelijk.', en: 'A zip hoodie and relaxed sweatpants. Wear them together or make them your own.' }, products: [{ slug: 'mose-fleece-zip-hoodie', color: 'Black' }, { slug: 'mose-barrel-sweatpants', color: 'Black' }] },
+  {
+    "id": "hoodie-denim",
+    "nav": {
+      "nl": "Hoodie & denim",
+      "en": "Hoodie & denim"
+    },
+    "title": {
+      "nl": "Gronings karakter. Elke dag.",
+      "en": "Groningen character. Every day."
+    },
+    "caption": {
+      "nl": "Je favoriete hoodie, maar dan van MOSE. Groen boven licht denim: ontspannen, stevig en helemaal jezelf.",
+      "en": "Your go-to hoodie, the MOSE way. Olive over light denim: easy, substantial and entirely your own."
+    },
+    "products": [
+      {
+        "slug": "mose-essential-hoodie",
+        "color": "Groen"
+      },
+      {
+        "slug": "vintage-barrel-jeans",
+        "color": "Jeans Blue"
+      }
+    ]
+  },
+  {
+    "id": "sweater-denim",
+    "nav": {
+      "nl": "Sweater & denim",
+      "en": "Sweater & denim"
+    },
+    "title": {
+      "nl": "Rustig sterk.",
+      "en": "Quiet confidence."
+    },
+    "caption": {
+      "nl": "Off White, een subtiel MOSE-logo en een jeans met karakter. Een vaste basis waar je elke dag op terugvalt.",
+      "en": "Off White, a subtle MOSE logo and denim with character. The kind of combination you keep coming back to."
+    },
+    "products": [
+      {
+        "slug": "mose-classic-sweater",
+        "color": "Off White"
+      },
+      {
+        "slug": "washed-barrel-jeans",
+        "color": "Jeans Blue"
+      }
+    ]
+  },
+  {
+    "id": "tee-barrel",
+    "nav": {
+      "nl": "Tee & barrel",
+      "en": "Tee & barrel"
+    },
+    "title": {
+      "nl": "Gewoon een goede tee.",
+      "en": "Just a good tee."
+    },
+    "caption": {
+      "nl": "Zwarte tee. Zwarte Barrel Pants. Het verschil zit in de stof, de vorm en hoe jij het draagt.",
+      "en": "Black tee. Black Barrel Pants. It comes down to the fabric, the shape and how you wear it."
+    },
+    "products": [
+      {
+        "slug": "mose-tee",
+        "color": "Zwart"
+      },
+      {
+        "slug": "barrel-pants",
+        "color": "Black"
+      }
+    ]
+  },
+  {
+    "id": "hoodie-camo",
+    "nav": {
+      "nl": "Hoodie & camo",
+      "en": "Hoodie & camo"
+    },
+    "title": {
+      "nl": "Laat de broek spreken.",
+      "en": "Let the trousers speak."
+    },
+    "caption": {
+      "nl": "De bruine Essential Hoodie houdt het rustig. De Tree Camo Barrel Pants doet de rest.",
+      "en": "The brown Essential Hoodie keeps things grounded. Tree Camo Barrel Pants do the rest."
+    },
+    "products": [
+      {
+        "slug": "mose-essential-hoodie",
+        "color": "Bruin"
+      },
+      {
+        "slug": "tree-camo-barrel-pants",
+        "color": "Brown Tree Camo"
+      }
+    ]
+  },
+  {
+    "id": "tee-sunfade",
+    "nav": {
+      "nl": "Tee & sunfade",
+      "en": "Tee & sunfade"
+    },
+    "title": {
+      "nl": "Lichte tinten. Eigen stijl.",
+      "en": "Light shades. Your own style."
+    },
+    "caption": {
+      "nl": "Beige jersey en lichtblauw denim. Draag de tee los en geef die barrel fit de ruimte.",
+      "en": "Beige jersey and light blue denim. Leave the tee untucked and give that barrel fit some room."
+    },
+    "products": [
+      {
+        "slug": "mose-tee",
+        "color": "Beige"
+      },
+      {
+        "slug": "sunfade-barrel-jeans",
+        "color": "Light Blue"
+      }
+    ]
+  },
+  {
+    "id": "sweater-distressed",
+    "nav": {
+      "nl": "Sweater & distressed",
+      "en": "Sweater & distressed"
+    },
+    "title": {
+      "nl": "Strak boven. Rauw eronder.",
+      "en": "Clean up top. Raw below."
+    },
+    "caption": {
+      "nl": "Een zwarte Classic Sweater tegenover denim met slijtagedetails. Precies genoeg contrast.",
+      "en": "A black Classic Sweater against denim with distressed details. Just enough contrast."
+    },
+    "products": [
+      {
+        "slug": "mose-classic-sweater",
+        "color": "Zwart"
+      },
+      {
+        "slug": "distressed-barrel-jeans",
+        "color": "Blue"
+      }
+    ]
+  }
 ] as const
 
 export function resolveLookbookLooks(products: Array<CatalogProduct & { is_active?: boolean; status?: string | null }>) {

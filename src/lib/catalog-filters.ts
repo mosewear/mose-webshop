@@ -29,6 +29,7 @@ export interface CatalogCategory {
   name: string
   name_en?: string | null
   slug: string
+  image_url?: string | null
 }
 export type CatalogSort =
   | 'featured'

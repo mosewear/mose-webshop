@@ -17,7 +17,7 @@ export const getShopCatalog = cache(unstable_cache(async () => {
     client.from('products').select(SHOP_PRODUCT_SELECT)
       .eq('is_active', true).eq('status', 'active')
       .order('display_order', { ascending: true }).order('created_at', { ascending: false }).abortSignal(signal),
-    client.from('categories').select('id, name, name_en, slug').eq('status', 'active').order('name').abortSignal(signal),
+    client.from('categories').select('id, name, name_en, slug, image_url').eq('status', 'active').order('name').abortSignal(signal),
   ])
   if (products.error) throw new Error('Public catalogue unavailable', { cause: products.error })
   if (categories.error) throw new Error('Public categories unavailable', { cause: categories.error })

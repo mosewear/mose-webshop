@@ -112,8 +112,8 @@
     "closeShort": "Close",
     "closeAria": "Close menu",
     "tickerItems": [
-      "CLOTHES WITH CHARACTER",
-      "FOR EVERY DAY"
+      "STREETWEAR FROM GRONINGEN",
+      "NO NONSENSE. PURE CHARACTER."
     ],
     "tickerAria": "MOSE values ticker",
     "navAria": "Main navigation",
@@ -163,7 +163,7 @@
     "contact": "Email us"
   },
   "footer": {
-    "tagline": "Menswear with character. No nonsense. Just MOSE.",
+    "tagline": "Streetwear from Groningen. Your own style, no nonsense.",
     "shop": {
       "title": "Shop",
       "hoodies": "Hoodies",
@@ -696,7 +696,7 @@
       "warranty": "WARRANTY",
       "shippingReturns": "Shipping & Returns"
     },
-    "madeLocally": "MOSE essentials",
+    "madeLocally": "Streetwear from Groningen",
     "returns": {
       "info": "{days} days to return, no hassle",
       "label": "Returns",
@@ -746,7 +746,7 @@
     "klarna": {
       "installment": "or 3× {amount} with Klarna, no interest"
     },
-    "madeInGroningenBadge": "MOSE ESSENTIALS",
+    "madeInGroningenBadge": "MOSE · GRONINGEN",
     "activity": {
       "viewing": "{count} people viewing now",
       "sold24h": "{count, plural, =1 {1 order} other {{count} orders}} in the last 24 hours",
@@ -883,7 +883,7 @@
   "shop": {
     "title": "Shop",
     "eyebrow": "Collection",
-    "heroSubtitle": "Hoodies, shirts, sweaters and trousers. Find the fit that suits you.",
+    "heroSubtitle": "Hoodies, tees, sweaters, trousers and jeans. Find your MOSE.",
     "pageTitle": "Shop - MOSE",
     "categoryPageTitle": "{category} - MOSE",
     "heroAlt": "Men wearing MOSE",
@@ -934,7 +934,7 @@
     "priceMax": "Maximum price",
     "catalog": {
       "search": "Find an item",
-      "searchPlaceholder": "Hoodie, jeans, long sleeve…",
+      "searchPlaceholder": "Hoodie, tee, sweater, jeans…",
       "sport": "Sport",
       "previousCategories": "Previous categories",
       "nextCategories": "Next categories",
@@ -1420,17 +1420,17 @@
     "loyaltyDiscount": "Loyalty discount"
   },
   "metadata": {
-    "title": "MOSE | Clothing and accessories for men",
-    "description": "Discover MOSE: menswear with character. Shop hoodies, T-shirts, sweaters and trousers with considered fits and details.",
+    "title": "MOSE | Streetwear from Groningen",
+    "description": "MOSE is streetwear from Groningen, the Netherlands. Hoodies, tees, sweaters and jeans with character. Explore the collection and wear it your way.",
     "keywords": "MOSE, menswear, hoodies, T-shirts, sweaters, trousers, streetwear",
     "shop": {
       "title": "Shop",
-      "description": "Explore the MOSE collection for men: hoodies, T-shirts, sweaters and trousers. Understated colours, strong shapes and subtle details.",
+      "description": "Shop the MOSE collection: hoodies, tees, sweaters, trousers and jeans. Streetwear from Groningen, with attention to fit, fabric and detail.",
       "keywords": "MOSE, menswear, hoodies, T-shirts, trousers, sweaters"
     },
     "lookbook": {
       "title": "Lookbook",
-      "description": "See how we wear MOSE. Outfit inspiration with hoodies, shirts and sweaters from the collection.",
+      "description": "Our city. Our clothes. Your style. Explore the MOSE shoots in Groningen and combinations with hoodies, tees, sweaters and jeans.",
       "keywords": "MOSE, lookbook, menswear, outfits, hoodies, sweaters"
     },
     "product": {
@@ -1456,7 +1456,7 @@
       },
       "about": {
         "title": "About MOSE",
-        "description": "This is MOSE. Clothes for men, with considered fits, fabrics and understated details. No nonsense. Pure character."
+        "description": "Meet MOSE: a streetwear brand from Groningen with its own hoodies, tees and sweaters. Groningen roots. Our own direction."
       },
       "cart": {
         "title": "Shopping cart"
@@ -1553,11 +1553,11 @@
   },
   "homepage": {
     "hero": {
-      "badge": "MENSWEAR WITH CHARACTER",
+      "badge": "STREETWEAR FROM GRONINGEN",
       "title1": "NO NONSENSE.",
       "title2": "JUST CHARACTER.",
-      "subtitle": "Substantial hoodies, good shirts and trousers with a distinctive fit.",
-      "imageAlt": "MOSE models wearing the brown Boxy Fleece Hoodie, Raglan Longsleeve and barrel trousers",
+      "subtitle": "Hoodies, tees and sweaters. Trousers with character. Wear MOSE your way.",
+      "imageAlt": "MOSE models wearing Essential Hoodies at the Groningen shoot",
       "cta1": {
         "text": "Shop MOSE",
         "aria": "View our shop with all MOSE products"
@@ -1584,7 +1584,7 @@
       "label": "The collection",
       "browse": "Explore all styles",
       "title": "FIND YOUR FAVOURITE",
-      "description": "Good basics and distinctive fits. Explore the MOSE collection.",
+      "description": "From your favourite hoodie to that one pair of jeans. This is MOSE.",
       "noProducts": "The collection is unavailable. Please try again later.",
       "noProductsDesc": "Select products in the admin homepage settings.",
       "inStock": "In stock",
@@ -1601,10 +1601,10 @@
     },
     "story": {
       "badge": "This is MOSE",
-      "title": "GOOD CLOTHES.",
-      "titleHighlight": "DISTINCT CHARACTER.",
-      "description1": "MOSE is for men who appreciate good clothes. From a substantial T-shirt and a comfortable hoodie to trousers with a relaxed fit. Understated colours, strong shapes.",
-      "description2": "We look at the fit, the feel of the fabric and how the pieces work together. A collection you can make your own.",
+      "title": "GRONINGEN ROOTS.",
+      "titleHighlight": "OUR OWN DIRECTION.",
+      "description1": "MOSE is a streetwear brand from Groningen, the Netherlands. For the city, your day off and everything in between. Substantial fabrics, recognisable shapes and the MOSE logo as a signature.",
+      "description2": "From the hoodie you keep reaching for to denim that gives an outfit character. Our collection is about clothes that feel right and work together. Make them your own.",
       "stat1": {
         "label": "Fit",
         "sublabel": "Room to move"
@@ -1621,7 +1621,7 @@
         "text": "More about MOSE",
         "aria": "Read what MOSE stands for"
       },
-      "imageAlt": "Models wearing MOSE hoodies and trousers"
+      "imageAlt": "MOSE Essential Hoodies in black and green, photographed in Groningen"
     },
     "newsletter": {
       "title": "NEWS FROM MOSE",
@@ -1642,7 +1642,7 @@
     },
     "instagram": {
       "sectionTitle": "@mosewearcom",
-      "sectionSubtitle": "MOSE worn in the wild",
+      "sectionSubtitle": "Our clothes, our city and the people wearing MOSE.",
       "ctaText": "Follow us on Instagram",
       "ctaAria": "Open our Instagram profile in a new tab",
       "viewPost": "View on Instagram",
@@ -1900,16 +1900,16 @@
   "about": {
     "hero": {
       "title": "ABOUT MOSE",
-      "subtitle": "No nonsense. Pure character."
+      "subtitle": "Streetwear from Groningen. No nonsense. Pure character."
     },
     "story": {
-      "title": "GOOD CLOTHES. EVERY DAY.",
-      "paragraph1": "MOSE makes clothes for men who appreciate a substantial hoodie, a good T-shirt and comfortable trousers. Clear shapes, understated colours and considered details. Clothes that are easy to combine and easy to reach for.",
-      "paragraph2": "It starts with the fit and feel. Room where you need it, a substantial fabric and a logo that does not demand attention. From a simple Tee to a boxy hoodie or barrel jeans, each style has its own shape and character."
+      "title": "GRONINGEN ROOTS. OUR OWN DIRECTION.",
+      "paragraph1": "MOSE comes from Groningen. A city with its own character, where you can simply be yourself. That is the feeling behind our clothes: substantial, relaxed and unmistakably MOSE.",
+      "paragraph2": "Hoodies, tees, sweaters and trousers with character. We like substantial fabrics, understated colours and details you notice up close. A straight-fit sweater over relaxed jeans. An olive hoodie over black. Good on their own. Even better together."
     },
     "local": {
-      "title": "NO NONSENSE. PURE CHARACTER.",
-      "text": "A good outfit comes down to how you put it together. A favourite shirt and jeans. A hoodie for heading out. A sweater you can pull on and go. MOSE gives you the foundation; you make it your own."
+      "title": "FROM OUR CITY. FOR YOUR EVERYDAY.",
+      "text": "Around town, out with friends or just on your way. MOSE keeps things simple. Put it on, mix it with what you already wear and make it your own."
     },
     "values": {
       "title": "WHAT WE LOOK FOR",
@@ -1919,7 +1919,7 @@
       },
       "localMade": {
         "title": "The fit",
-        "text": "From regular to boxy and relaxed. The shape should suit the garment. Use the size chart to find your fit."
+        "text": "A straight-fit sweater, a relaxed hoodie or trousers with room through the thigh. Every style has its own shape. Use the size guide to find your fit."
       },
       "fairPricing": {
         "title": "The details",
@@ -1942,8 +1942,8 @@
         "text": "Hoodies, shirts, sweaters and trousers that work together and with the clothes you already wear."
       },
       "local": {
-        "title": "A character of its own",
-        "text": "Strong shapes and understated details. A rugged look without the noise."
+        "title": "Groningen character",
+        "text": "Down to earth, independent and straight to the point. It is where we come from. And how we like to do things at MOSE."
       }
     },
     "cta": "Explore the collection"
@@ -2392,15 +2392,15 @@
       "ariaLabel": "The MOSE collection",
       "eyebrow": "THE COMPLETE COLLECTION",
       "title": "HOW TO WEAR MOSE.",
-      "intro": "A relaxed hoodie with barrel jeans. A long-sleeve tee under your jacket. Or simply a good T-shirt. Choose the fit and colour that work for you.",
+      "intro": "Our city. Our clothes. Your own style. Discover MOSE from Groningen.",
       "tops": "Relaxed fits. Understated colours.",
-      "topsBody": "The Boxy Fleece Hoodie and Raglan Longsleeve give you room to move, finished with a subtle black MOSE chest logo.",
+      "topsBody": "The Essential Hoodie, Classic Sweater and Tee: substantial fabrics, understated colours and the recognisable MOSE logo.",
       "pants": "Denim and barrel fits.",
       "pantsBody": "More room through the leg. From washed denim to tree camo: choose your trousers and keep the rest simple.",
       "essentials": "The everyday foundation.",
       "essentialsBody": "Hoodies, sweaters and T-shirts that work together. Wear them on their own or layer up.",
       "details": "The finishing touches.",
-      "detailsBody": "A watch for yourself. Or a gift card that lets him choose.",
+      "detailsBody": "Let them choose with a digital MOSE Giftcard.",
       "browse": "Explore the full collection",
       "stories": "The essentials, styled."
     }

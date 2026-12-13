@@ -53,8 +53,8 @@ export default function HomePageClient({
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set())
   // Versioned lossless masters avoid recompressing already-lossy WebP sources
   // and invalidate the old 30-day image cache without changing custom uploads.
-  const desktopFallback = '/campaign/mose-hero-desktop-retina-2026-11.webp'
-  const mobileFallback = '/campaign/mose-hero-mobile-retina-2026-11.webp'
+  const desktopFallback = '/photoshoot/mose-hoodies-desktop.webp'
+  const mobileFallback = '/photoshoot/mose-hoodies-mobile.webp'
   const desktopSetting = homepageSettings?.hero_image_url
   const mobileSetting = homepageSettings?.hero_image_url_mobile
   const [heroDesktopSrc, setHeroDesktopSrc] = useState(
@@ -70,7 +70,7 @@ export default function HomePageClient({
   const desktopHero = getImageProps({ src: heroDesktopSrc, alt: '', fill: true, sizes: '(min-width: 1458px) 100vw, 1458px', quality: 95 }).props
   const mobileHero = getImageProps({ src: heroMobileSrc, alt: t('hero.imageAlt'), fill: true, sizes: '(max-width: 506px) 507px, 100vw', quality: 95 }).props
 
-  const [storyImageSrc, setStoryImageSrc] = useState('/mose-about-collection.webp')
+  const [storyImageSrc, setStoryImageSrc] = useState(homepageSettings?.story_image_url || '/photoshoot/mose-hoodies-story.webp')
 
   const [newsletterEmail, setNewsletterEmail] = useState('')
   const [newsletterLoading, setNewsletterLoading] = useState(false)
@@ -457,7 +457,7 @@ export default function HomePageClient({
               <div className="relative aspect-square overflow-hidden border-2 border-white">
                 <Image
                   src={storyImageSrc}
-                  onError={() => setStoryImageSrc(homepageSettings?.story_image_url || '/og-default.jpg')}
+                  onError={() => setStoryImageSrc('/photoshoot/mose-hoodies-story.webp')}
                   alt={t('story.imageAlt')}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
