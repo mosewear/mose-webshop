@@ -45,6 +45,6 @@ export function homepageCategories(products: PublishedProduct[], categories: Cat
     // independent category assets left over from a previous collection.
     const tiles = catalogTiles(filterCatalog(models, emptyCatalogFilters, locale), emptyCatalogFilters)
     const cover = tiles.find(tile => tile.product.images?.length) ?? tiles[0]
-    return [{id: category.id, slug, name: slug === 'broeken' ? (locale === 'en' ? 'Trousers' : 'Broeken') : (locale === 'en' ? category.name_en || category.name : category.name), image_url: getImageForColor(cover.product.images,cover.color)}]
+    return [{id: category.id, slug, name: slug === 'broeken' ? (locale === 'en' ? 'Trousers' : 'Broeken') : (locale === 'en' ? category.name_en || category.name : category.name), image_url: category.image_url || getImageForColor(cover.product.images,cover.color)}]
   })
 }

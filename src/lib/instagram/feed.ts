@@ -2,6 +2,7 @@ import 'server-only'
 
 import { unstable_cache } from 'next/cache'
 import { createAnonClient } from '@/lib/supabase/server'
+import { promotesRetiredProduct } from './assortment'
 import {
   INSTAGRAM_FEED_TAG,
   type InstagramFeedData,
@@ -27,7 +28,7 @@ async function fetchInstagramFeedFromDb(): Promise<InstagramFeedData> {
     return {
       enabled: Boolean(payload.enabled),
       settings: payload.settings ?? null,
-      posts: Array.isArray(payload.posts) ? payload.posts : [],
+      posts: Array.isArray(payload.posts) ? payload.posts.filter(post => !promotesRetiredProduct(`${post.caption ?? ''} ${post.caption_en ?? ''}`)) : [],
     }
   } catch (err) {
     console.error('[instagram-feed] Unexpected error:', err)

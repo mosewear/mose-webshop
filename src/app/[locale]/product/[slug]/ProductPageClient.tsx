@@ -1166,7 +1166,6 @@ export default function ProductPage({ params, instagramSlot, initialProduct, ini
   const showDutchShipping = Boolean(editorial && process.env.NEXT_PUBLIC_SHOPIFY_CHECKOUT_ENABLED === 'true' && !usMarketPrice.isUs)
   const nlShipping = `Nederland: ${formatBedrag(SHOPIFY_NL_SHIPPING.standard, 'nl')} verzending, gratis vanaf ${formatBedrag(SHOPIFY_NL_SHIPPING.freeFrom, 'nl')}.`
   const supplierDelivery = locale === 'en' ? 'Delivery options and shipping costs are shown at checkout.' : 'Bezorgopties en verzendkosten staan bij het afrekenen.'
-  const supplierOrigin = locale === 'en' ? 'Team MOSE can help with sizing or your order.' : 'Team MOSE helpt je met vragen over maat of bestelling.'
 
   if (product.is_gift_card) {
     return (
@@ -1552,7 +1551,7 @@ export default function ProductPage({ params, instagramSlot, initialProduct, ini
                     above the title. Falls back to a brand line when no
                     reviews exist yet. */}
                 <div className="mb-1 md:mb-2">
-                  <ProductReviewSnippet productId={product.id} fallbackText={supplierFulfilled ? (locale === 'en' ? 'Selected for MOSE' : 'Geselecteerd voor MOSE') : undefined} />
+                  <ProductReviewSnippet productId={product.id} fallbackText={locale === 'en' ? 'Streetwear from Groningen' : 'Streetwear uit Groningen'} />
                 </div>
                 <div className="flex items-start justify-between gap-3 mb-2 md:mb-3">
                   <h1 className="text-2xl md:text-3xl font-display transition-all duration-300">
@@ -1562,7 +1561,7 @@ export default function ProductPage({ params, instagramSlot, initialProduct, ini
                     )}
                   </h1>
                   <span className="hidden md:inline-flex shrink-0 items-center px-2 py-0.5 bg-black text-white text-[10px] font-bold uppercase tracking-wider whitespace-nowrap mt-1">
-                    {supplierFulfilled ? 'MOSE SELECT' : t('madeInGroningenBadge')}
+                    {t('madeInGroningenBadge')}
                   </span>
                 </div>
                 
@@ -1621,7 +1620,7 @@ export default function ProductPage({ params, instagramSlot, initialProduct, ini
                 {/* Mobile-only Made-in-Groningen badge sits beneath the price
                     so the title row stays uncluttered on narrow screens. */}
                 <span className="md:hidden inline-flex items-center px-2 py-0.5 bg-black text-white text-[10px] font-bold uppercase tracking-wider mb-1">
-                  {supplierFulfilled ? 'MOSE SELECT' : t('madeInGroningenBadge')}
+                  {t('madeInGroningenBadge')}
                 </span>
 
                 {/* Staffelkorting badge */}
@@ -2242,7 +2241,7 @@ export default function ProductPage({ params, instagramSlot, initialProduct, ini
                         </div>
                         <div className="flex items-center gap-3">
                           <MapPin className="w-5 h-5 text-brand-primary flex-shrink-0" />
-                          <span className="text-sm font-semibold text-gray-900">{supplierFulfilled ? supplierOrigin : t('madeLocally')}</span>
+                          <span className="text-sm font-semibold text-gray-900">{t('madeLocally')}</span>
                         </div>
                       </div>
                     )}

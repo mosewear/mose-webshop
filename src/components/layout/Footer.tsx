@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { Instagram, Facebook } from 'lucide-react'
 import { SiTiktok } from 'react-icons/si'
 import { getSiteSettings } from '@/lib/settings'
-import { useTranslations, useLocale } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { COMPANY, formatKvk, formatVat } from '@/lib/company'
 import { Link as LocaleLink } from '@/i18n/routing'
 import { useMoseUsPrices } from '@/hooks/useMoseUsPrices'
@@ -13,7 +13,6 @@ import TrustpilotWidget from '@/components/TrustpilotWidget'
 
 export function Footer() {
   const t = useTranslations('footer')
-  const locale = useLocale()
   const market = useMoseUsPrices([])
   
   // Helper for locale-aware links
@@ -117,7 +116,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li><LocaleLink href="/shop?category=hoodies" className="text-gray-400 hover:text-white transition-colors">{t('shop.hoodies')}</LocaleLink></li>
               <li><LocaleLink href="/shop?category=t-shirts" className="text-gray-400 hover:text-white transition-colors">{t('shop.tshirts')}</LocaleLink></li>
-              <li><LocaleLink href="/shop?category=longsleeves" className="text-gray-400 hover:text-white transition-colors">{t('shop.longsleeves')}</LocaleLink></li>
+              <li><LocaleLink href="/shop?category=sweaters" className="text-gray-400 hover:text-white transition-colors">Sweaters</LocaleLink></li>
               <li><LocaleLink href="/shop?category=broeken" className="text-gray-400 hover:text-white transition-colors">{t('shop.trousers')}</LocaleLink></li>
               <li><LocaleLink href="/shop" className="text-gray-400 hover:text-white transition-colors">{t('shop.all')}</LocaleLink></li>
             </ul>

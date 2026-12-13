@@ -15,9 +15,9 @@ export interface MenuProduct {
 
 export const MAX_MENU_PRODUCTEN = 4
 const highlights = [
-  { slug: 'boxy-fleece-hoodie', color: 'Coffee' },
+  { slug: 'mose-essential-hoodie', color: 'Groen' },
+  { slug: 'mose-classic-sweater', color: 'Off White' },
   { slug: 'mose-tee', color: 'Beige' },
-  { slug: 'raglan-longsleeve', color: 'White with Black' },
   { slug: 'vintage-barrel-jeans', color: 'Jeans Blue' },
 ]
 const clothingCategories = new Set(['hoodies', 't-shirts', 'longsleeves', 'sweaters', 'broeken'])

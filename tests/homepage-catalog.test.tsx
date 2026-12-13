@@ -58,6 +58,6 @@ describe('homepage live collection',()=>{
     expect(doc.querySelector('a[href="/shop?category=broeken"]')).not.toBeNull()
     expect(doc.querySelector('a[href="/shop?category=horloges"]')).toBeNull()
     expect(html).not.toContain('Bestsellers')
-    expect(html).toContain('/mose-about-collection.webp')
+    expect(html).toContain('/photoshoot/mose-hoodies-story.webp')
   })
 })

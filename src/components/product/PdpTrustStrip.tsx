@@ -27,22 +27,13 @@ interface PdpTrustStripProps {
   shippingCost?: number
 }
 
-export default function PdpTrustStrip({ signatureSpecs, supplierFulfilled = false }: PdpTrustStripProps) {
+export default function PdpTrustStrip({ signatureSpecs }: PdpTrustStripProps) {
   const locale = useLocale()
   const t = useTranslations('product.trustAnchor')
-  const lines = supplierFulfilled ? [
-    locale === 'en' ? 'Delivery options and shipping costs are shown at checkout.' : 'Bezorgopties en verzendkosten staan bij het afrekenen.',
-    locale === 'en' ? 'Team MOSE can help with sizing or your order.' : 'Team MOSE helpt je met vragen over maat of bestelling.',
-    locale === 'en' ? 'Check the size chart for this specific model.' : 'Bekijk de maattabel van dit specifieke model.',
-    locale === 'en' ? 'Secure payment at checkout.' : 'Veilig betalen bij het afrekenen.',
-  ] : [
+  const lines = [
     t('shippingAtCheckout'),
     t('returns'),
-    // Twee jaar garantie stond alleen in de veelgestelde vragen, op 5,2 scherm.
-    // Dat is een van de sterkste redenen om bij een onbekend merk te kopen en
-    // hij hoort hier, binnen één scherm van de koopknop.
-    t('warranty'),
-    signatureSpecs ? t('madeInWithSpec', { spec: signatureSpecs }) : t('madeInBare'),
+    signatureSpecs ? t('madeInWithSpec', { spec: signatureSpecs }) : locale === 'en' ? 'Find your fit with the size guide.' : 'Vind jouw maat met de maattabel.',
     t('payment'),
   ]
 

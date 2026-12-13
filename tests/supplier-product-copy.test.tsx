@@ -27,12 +27,13 @@ describe('supplier fulfilment promises', () => {
     expect(html).not.toMatch(/Tapstitch|productiepartner|production partner|fulfilled by/i)
     expect(html).toContain('Bezorgopties en verzendkosten staan bij het afrekenen')
     expect(html).toContain('dit specifieke model')
-    expect(html).not.toMatch(/overmorgen|DHL|regular fit|fabrieksgarantie|Made in Groningen|MADE IN GRONINGEN/)
+    expect(html).not.toMatch(/overmorgen|DHL|fabrieksgarantie|Made in Groningen|MADE IN GRONINGEN/)
     expect(html).not.toContain('Gratis bezorging vanaf')
   })
-  it('retains model specifications without a blanket manufacturing claim', () => {
+  it('keeps brand reassurance free of manufacturing and supplier-tier claims', () => {
     const html = render(false)
     expect(html).toContain('regular fit')
+    expect(html).not.toMatch(/MOSE SELECT|Selected for MOSE|Geselecteerd voor MOSE|Tapstitch/i)
     expect(html).not.toMatch(/Made in Groningen|MADE IN GRONINGEN/)
   })
 })
