@@ -5,7 +5,7 @@ import LookbookEditorial from '@/app/[locale]/lookbook/LookbookEditorial'
 import { LOOKBOOK_LOOKS, resolveLookbookLooks } from '@/lib/lookbook-looks'
 import type { CatalogProduct } from '@/lib/catalog-filters'
 vi.mock('@/hooks/useLiveAvailability', () => ({ useLiveAvailability: (p: unknown) => p }))
-vi.mock('next/image', () => ({ default: ({ fill, priority, blurDataURL, placeholder, ...props }: Record<string, unknown>) => <img {...props} /> }))
+vi.mock('next/image', () => ({ default: ({ fill, priority, blurDataURL, placeholder, unoptimized, ...props }: Record<string, unknown>) => <img {...props} /> }))
 vi.mock('@/i18n/routing', () => ({ Link: ({ children, ...props }: React.ComponentProps<'a'>) => <a {...props}>{children}</a> }))
 const bySlug = new Map<string, CatalogProduct>()
 for (const look of LOOKBOOK_LOOKS) for (const piece of look.products) {
@@ -30,7 +30,8 @@ describe('approved editorial lookbook', () => {
   expect(doc.querySelectorAll('nav a')).toHaveLength(6)
   expect(doc.querySelector('section a')?.getAttribute('href')).toContain('color=Groen')
   expect(html).not.toContain('giftcard')
-  expect(html).toContain('/photoshoot/mose-hoodies-desktop.webp')
+  expect(html).toContain('/photoshoot/mose-lookbook-sweaters.webp')
+  expect(html).not.toContain('/photoshoot/mose-hoodies-desktop.webp')
   expect(html).toContain(locale==='en'?'Groningen character. Every day.':'Gronings karakter. Elke dag.')
   if(locale==='en')expect(html).not.toContain('Een boxy hoodie')
  })

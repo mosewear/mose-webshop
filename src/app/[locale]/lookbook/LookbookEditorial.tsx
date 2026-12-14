@@ -33,7 +33,7 @@ export default function LookbookEditorial({ products: initialProducts, locale }:
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 md:text-base">{en ? 'Our city. Our clothes. Your own style. From a substantial hoodie to denim with character: this is how we wear MOSE.' : 'Onze stad. Onze kleding. Jouw eigen stijl. Van een stevige hoodie tot denim met karakter: zo dragen wij MOSE.'}</p>
       </header>
       <div className="relative mt-6 aspect-[4/3] overflow-hidden bg-gray-200 md:mt-8 md:aspect-[16/7]">
-        <Image src="/photoshoot/mose-hoodies-desktop.webp" alt={en ? 'MOSE Essential Hoodies, photographed in Groningen' : 'MOSE Essential Hoodies, gefotografeerd in Groningen'} fill priority quality={90} sizes="(max-width: 1279px) 100vw, 1280px" className="object-cover object-center" />
+        <Image src="/photoshoot/mose-lookbook-sweaters.webp" alt={en ? 'Black and off-white MOSE sweaters photographed in Groningen' : 'Zwarte en crèmekleurige MOSE-sweaters, gefotografeerd in Groningen'} fill priority unoptimized className="object-cover object-[center_47%]" />
       </div>
       {looks.length > 0 && <nav aria-label={en ? 'Browse looks' : 'Bekijk de looks'} className="mt-3 mb-4 flex gap-5 overflow-x-auto scrollbar-hide border-b border-gray-300 md:mb-6">
         {looks.map((look, i) => <a key={look.id} href={`#${look.id}`} className="flex min-h-11 shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-wide hover:text-brand-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black"><span className="text-gray-500">{String(i + 1).padStart(2, '0')}</span>{look.nav[locale]}</a>)}

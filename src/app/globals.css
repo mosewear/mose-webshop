@@ -15,7 +15,7 @@
     @apply cursor-not-allowed opacity-50;
   }
   .mose-button--primary {
-    @apply bg-brand-primary text-white;
+    @apply bg-brand-accent text-brand-on-accent;
   }
   .mose-button--secondary {
     @apply bg-black text-white;
@@ -24,7 +24,7 @@
     @apply bg-transparent text-black;
   }
   @media (hover: hover) {
-    .mose-button--primary:hover { @apply bg-brand-primary-hover; }
+    .mose-button--primary:hover { @apply bg-brand-accent-hover; }
     .mose-button--secondary:hover { @apply bg-gray-800; }
     .mose-button--outline:hover { @apply bg-black text-white; }
   }
@@ -100,6 +100,12 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --brand-primary: 0 166 118;
+  --brand-primary-hover: 0 143 102;
+  --brand-light: 230 246 239;
+  --brand-accent: var(--brand-primary);
+  --brand-accent-hover: var(--brand-primary-hover);
+  --brand-on-accent: 255 255 255;
   /* Fixed top chrome heights — SSR defaults, kept in sync at runtime by
      AnnouncementBannerClient (banner) and MainContentWrapper (header). */
   --announcement-banner-height: 40px; /* Mobile: py-2 (16px) + content (24px) */
@@ -111,6 +117,16 @@
      verdwijnen. De default MOET hier staan: een Tailwind-klasse als
      bottom-[var(--x,0px)] wordt door de komma niet gegenereerd. */
   --cookie-consent-height: 0px;
+}
+
+/* Light brand fills use ink text. Links on light surfaces use a deeper sand tone. */
+html[data-brand-theme="zand"] {
+  --brand-primary: 111 81 53;
+  --brand-primary-hover: 80 59 35;
+  --brand-light: 245 243 238;
+  --brand-accent: 217 190 152;
+  --brand-accent-hover: 232 205 167;
+  --brand-on-accent: 20 21 19;
 }
 
 @media (min-width: 768px) {

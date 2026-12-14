@@ -20,15 +20,12 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        'brand-primary': '#00A676',
-        'brand-primary-hover': '#008f66',
-        // Lichte merktint voor geselecteerde en hover-vlakken. Werd al op vijf
-        // plekken in de retourflow als `bg-brand-light` gebruikt, maar stond
-        // niet in de config, dus Tailwind genereerde de klasse nooit en een
-        // geselecteerde retourregel kreeg alleen een rand en geen vulling.
-        // Waarde gelijk aan `successBg` in src/emails/tokens.ts, zodat web en
-        // e-mail dezelfde tint delen.
-        'brand-light': '#e6f6ef',
+        'brand-primary': 'rgb(var(--brand-primary) / <alpha-value>)',
+        'brand-primary-hover': 'rgb(var(--brand-primary-hover) / <alpha-value>)',
+        'brand-light': 'rgb(var(--brand-light) / <alpha-value>)',
+        'brand-accent': 'rgb(var(--brand-accent) / <alpha-value>)',
+        'brand-accent-hover': 'rgb(var(--brand-accent-hover) / <alpha-value>)',
+        'brand-on-accent': 'rgb(var(--brand-on-accent) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],

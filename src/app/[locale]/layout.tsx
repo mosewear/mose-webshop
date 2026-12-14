@@ -124,7 +124,7 @@ export default async function LocaleLayout({
     : null
 
   return (
-    <DocumentShell locale={locale}>
+    <DocumentShell locale={locale} brandTheme="zand">
     <NextIntlClientProvider messages={messages}>
       <CampaignThemeProvider color={campaignThemeColor} />
       <CampaignAutoApply />
