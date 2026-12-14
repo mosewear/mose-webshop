@@ -47,8 +47,20 @@ function orderTotal(order: Order) {
   return new Intl.NumberFormat('nl-NL', { style: 'currency', currency: order.currency }).format(Number(order.total))
 }
 
+const returnStatuses = ['return_requested', 'return_in_transit', 'return_received', 'return_completed']
+const capturedPaymentStatuses = new Set(['paid', 'partially_refunded'])
+
+function orderMatchesStatus(order: Order, filter: string) {
+  switch (filter) {
+    case 'all': return true
+    case 'paid': return capturedPaymentStatuses.has(order.payment_status)
+    case 'returns': return returnStatuses.includes(order.status)
+    default: return order.status === filter
+  }
+}
+
 export default function AdminOrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([])
+  const [allOrders, setAllOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState('all')
@@ -58,7 +70,6 @@ export default function AdminOrdersPage() {
   const [refreshing, setRefreshing] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
-  const [statusCounts, setStatusCounts] = useState<Record<string, number>>({})
   const [showBulkConfirm, setShowBulkConfirm] = useState(false)
   const searchTimerRef = useRef<NodeJS.Timeout | null>(null)
   const [batchLabelsLoading, setBatchLabelsLoading] = useState(false)
@@ -68,7 +79,6 @@ export default function AdminOrdersPage() {
   const router = useRouter()
   const supabase = createClient()
   const [page, setPage] = useState(1)
-  const [totalCount, setTotalCount] = useState(0)
   const PAGE_SIZE = 25
 
   const pendingScrollRestore = useRef(false)
@@ -81,6 +91,7 @@ export default function AdminOrdersPage() {
 
   const handleSearchChange = useCallback((value: string) => {
     setSearchQuery(value)
+    setSelectedOrders([])
     if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
     searchTimerRef.current = setTimeout(() => {
       setDebouncedSearch(value)
@@ -88,77 +99,81 @@ export default function AdminOrdersPage() {
     }, 300)
   }, [])
 
-  const fetchStatusCounts = useCallback(async () => {
-    // Counts and rows are updated together from the same complete response.
+  const requestId = useRef(0)
+
+  const fetchOrders = useCallback(async () => {
+    const currentRequest = ++requestId.current
+    setRefreshing(true)
+    try {
+      const response = await fetch('/api/admin/order-overview', { cache: 'no-store' })
+      if (!response.ok) throw new Error('Het volledige besteloverzicht kan niet worden geladen.')
+      const result = await response.json()
+      if (!Array.isArray(result.orders)) throw new Error('Ongeldig besteloverzicht.')
+      if (currentRequest !== requestId.current) return
+      setAllOrders(result.orders)
+      setError('')
+    } catch (error) {
+      if (currentRequest === requestId.current) {
+        setError(error instanceof Error ? error.message : 'Het besteloverzicht kan niet worden geladen.')
+      }
+    } finally {
+      if (currentRequest === requestId.current) {
+        setLoading(false)
+        setRefreshing(false)
+      }
+    }
   }, [])
 
-  const initializedRef = useRef(false)
-
   useEffect(() => {
-    if (!initializedRef.current) {
-      initializedRef.current = true
+    // Restore only when actually returning from an order detail.
+    const savedScroll = sessionStorage.getItem('admin-orders-scroll')
+    if (savedScroll !== null) {
       const savedFilter = sessionStorage.getItem('admin-orders-filter')
-      const savedPage = sessionStorage.getItem('admin-orders-page')
-      if (savedFilter && savedFilter !== filter) {
-        setFilter(savedFilter)
-        if (savedPage) setPage(parseInt(savedPage, 10))
-        return
-      }
-      if (savedPage) setPage(parseInt(savedPage, 10))
+      const savedPage = Number(sessionStorage.getItem('admin-orders-page'))
+      if (savedFilter) setFilter(savedFilter)
+      if (Number.isSafeInteger(savedPage) && savedPage >= 1) setPage(savedPage)
+      pendingScrollRestore.current = true
     }
 
-    fetchOrders()
-    fetchStatusCounts()
-    
-    const handleFocus = () => {
-      fetchOrders()
-      fetchStatusCounts()
-    }
-    
+    void fetchOrders()
+    const handleFocus = () => { void fetchOrders() }
     window.addEventListener('focus', handleFocus)
-    
     return () => {
+      requestId.current++
       window.removeEventListener('focus', handleFocus)
       if (searchTimerRef.current) clearTimeout(searchTimerRef.current)
     }
-  }, [filter, page, debouncedSearch])
-
-  const fetchOrders = async () => {
-    try {
-      setLoading(true)
-      setRefreshing(true)
-
-      const response = await fetch('/api/admin/order-overview', {cache:'no-store'})
-      if(!response.ok) throw new Error('Het volledige besteloverzicht kan niet worden geladen.')
-      const result = await response.json()
-      if(!Array.isArray(result.orders)) throw new Error('Ongeldig besteloverzicht.')
-      const all = result.orders as Order[]
-      const counts: Record<string,number> = {all:all.length}
-      for(const o of all) counts[o.status]=(counts[o.status]??0)+1
-      counts.returns=['return_requested','return_in_transit','return_received','return_completed'].reduce((n,k)=>n+(counts[k]??0),0)
-      setStatusCounts(counts)
-      const q=debouncedSearch.trim().toLowerCase()
-      const matching=all.filter(o=> (filter==='all'||(filter==='returns'?['return_requested','return_in_transit','return_received','return_completed'].includes(o.status):o.status===filter)) &&
-        (!q||[o.id,o.name,o.email,o.tracking_code,o.shipping_address?.first_name,o.shipping_address?.last_name].filter(Boolean).join(' ').toLowerCase().includes(q)))
-      setTotalCount(matching.length)
-      setOrders(matching.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE))
-      setSelectedOrders([])
-      setError('')
-      pendingScrollRestore.current = true
-    } catch (err: any) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
-      setRefreshing(false)
-    }
-  }
+  }, [fetchOrders])
 
   useEffect(() => {
-    const timer=setInterval(()=>{
-      if(document.visibilityState==='visible' && !selectedOrders.length && !bulkUpdating && !deleteTargetIds) void fetchOrders()
-    },60000)
-    return ()=>clearInterval(timer)
-  },[filter,page,debouncedSearch,selectedOrders.length,bulkUpdating,deleteTargetIds])
+    const timer = setInterval(() => {
+      if (document.visibilityState === 'visible' && !selectedOrders.length && !bulkUpdating && !deleteTargetIds) void fetchOrders()
+    }, 60_000)
+    return () => clearInterval(timer)
+  }, [fetchOrders, selectedOrders.length, bulkUpdating, deleteTargetIds])
+
+  const statusCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: allOrders.length }
+    for (const order of allOrders) {
+      counts[order.status] = (counts[order.status] ?? 0) + 1
+    }
+    counts.paid = allOrders.filter(order => orderMatchesStatus(order, 'paid')).length
+    counts.returns = allOrders.filter(order => orderMatchesStatus(order, 'returns')).length
+    return counts
+  }, [allOrders])
+
+  const q = debouncedSearch.trim().toLowerCase()
+  const matching = allOrders.filter(order => {
+    // Exact order numbers search across status filters.
+    if (/^#\d+$/.test(q)) return order.name?.toLowerCase() === q
+    const inFilter = orderMatchesStatus(order, filter)
+    const searchable = [order.id, order.name, order.email, order.tracking_code,
+      order.shipping_address?.first_name, order.shipping_address?.last_name].filter(Boolean).join(' ').toLowerCase()
+    return inFilter && (!q || searchable.includes(q))
+  })
+  const totalCount = matching.length
+  const activePage = Math.min(page, Math.max(1, Math.ceil(totalCount / PAGE_SIZE)))
+  const orders = matching.slice((activePage - 1) * PAGE_SIZE, activePage * PAGE_SIZE)
 
   useEffect(() => {
     if (pendingScrollRestore.current && !loading && orders.length > 0) {
@@ -235,7 +250,6 @@ export default function AdminOrdersPage() {
       setSelectedOrders([])
       setBulkAction('')
       fetchOrders()
-      fetchStatusCounts()
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Verwijderen mislukt'
       toast.error(msg)
@@ -263,7 +277,6 @@ export default function AdminOrdersPage() {
       setSelectedOrders([])
       setBulkAction('')
       fetchOrders()
-      fetchStatusCounts()
     } catch (err: any) {
       toast.error(`Fout: ${err.message}`)
     } finally {
@@ -297,7 +310,6 @@ export default function AdminOrdersPage() {
         toast.success(summary, { duration: 6000 })
       }
       fetchOrders()
-      fetchStatusCounts()
     } catch (err: any) {
       toast.dismiss(toastId)
       toast.error(err.message || 'Sync mislukt')
@@ -348,7 +360,6 @@ export default function AdminOrdersPage() {
       setSelectedOrders([])
       setBulkAction('')
       fetchOrders()
-      fetchStatusCounts()
     } catch (err: any) {
       toast.dismiss(toastId)
       toast.error(err.message || 'Fout bij batch label aanmaak')
@@ -497,7 +508,7 @@ export default function AdminOrdersPage() {
           {filters.map((f) => (
             <button
               key={f.value}
-              onClick={() => { setFilter(f.value); setPage(1) }}
+              onClick={() => { setFilter(f.value); setPage(1); setSelectedOrders([]) }}
               className={`px-4 py-2 text-sm font-bold uppercase tracking-wide border-2 transition-all whitespace-nowrap ${
                 filter === f.value
                   ? 'bg-brand-primary border-brand-primary text-white'
@@ -525,7 +536,7 @@ export default function AdminOrdersPage() {
         <span className="font-bold text-black text-base">{totalCount}</span>
         <span className="uppercase tracking-wide">
           {totalCount === 1 ? 'order' : 'orders'}
-          {filter !== 'all' ? ' in dit filter' : ''}
+          {filter !== 'all' && !/^#\d+$/.test(q) ? ' in dit filter' : ''}
           {debouncedSearch.trim() ? ` voor "${debouncedSearch.trim()}"` : ''}
         </span>
       </div>
@@ -845,19 +856,19 @@ export default function AdminOrdersPage() {
         {totalCount > PAGE_SIZE && (
           <div className="flex items-center justify-between p-4 border-t-2 border-gray-200">
             <div className="text-sm text-gray-600">
-              Pagina {page} van {Math.ceil(totalCount / PAGE_SIZE)} ({totalCount} items)
+              Pagina {activePage} van {Math.ceil(totalCount / PAGE_SIZE)} ({totalCount} items)
             </div>
             <div className="flex gap-2">
               <button
-                onClick={() => setPage(p => Math.max(1, p - 1))}
-                disabled={page === 1}
+                onClick={() => { setPage(Math.max(1, activePage - 1)); setSelectedOrders([]) }}
+                disabled={activePage === 1}
                 className="px-4 py-2 border-2 border-gray-300 text-sm font-bold uppercase disabled:opacity-30 hover:border-black transition-colors"
               >
                 Vorige
               </button>
               <button
-                onClick={() => setPage(p => Math.min(Math.ceil(totalCount / PAGE_SIZE), p + 1))}
-                disabled={page >= Math.ceil(totalCount / PAGE_SIZE)}
+                onClick={() => { setPage(activePage + 1); setSelectedOrders([]) }}
+                disabled={activePage >= Math.ceil(totalCount / PAGE_SIZE)}
                 className="px-4 py-2 border-2 border-gray-300 text-sm font-bold uppercase disabled:opacity-30 hover:border-black transition-colors"
               >
                 Volgende

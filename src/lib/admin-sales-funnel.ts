@@ -11,7 +11,7 @@ type EventRow = {
   event_properties: Record<string, unknown> | null
 }
 type PaidCheckout = { attemptId: string; products: string[] }
-const eventNames = ['page_view', 'product_view', 'add_to_cart', 'checkout_started', 'checkout_handoff_failed']
+const eventNames = ['page_view', 'product_view', 'add_to_cart', 'checkout_started', 'checkout_handoff_failed', 'purchase']
 const stageNames = ['sessions', 'viewed', 'added', 'checkout', 'failed', 'paid'] as const
 type Stage = typeof stageNames[number]
 type StageSets = Record<Stage, Set<string>>
@@ -32,7 +32,7 @@ function campaignFromUrl(url: string | null) {
   }
 }
 
-export function buildAdminSalesFunnel(events: EventRow[], paidCheckouts: PaidCheckout[], productNames: Map<string, string>): AdminSalesFunnel {
+export function buildAdminSalesFunnel(events: EventRow[], paidCheckouts: PaidCheckout[], productNames: Map<string, string>, paidLegacyOrders = new Map<string, string[]>()): AdminSalesFunnel {
   const sessions = new Map<string, { campaign: string | null; events: EventRow[] }>()
   for (const event of events) {
     if (!event.session_id) continue
@@ -80,6 +80,11 @@ export function buildAdminSalesFunnel(events: EventRow[], paidCheckouts: PaidChe
       switch (event.event_name) {
         case 'product_view': record('viewed', [props?.product_id]); break
         case 'add_to_cart': record('added', [props?.product_id]); break
+        case 'purchase': {
+          const products = typeof props?.order_id === 'string' ? paidLegacyOrders.get(props.order_id) : undefined
+          if (products) record('paid', products)
+          break
+        }
         case 'checkout_handoff_failed': record('failed', ids); break
         case 'checkout_started': {
           record('checkout', ids)
@@ -103,15 +108,15 @@ export function buildAdminSalesFunnel(events: EventRow[], paidCheckouts: PaidChe
   }
 }
 
-export async function readAdminSalesFunnel(days: 7 | 30 | 90, paidCheckouts: PaidCheckout[], productNames: Map<string, string>) {
+export async function readAdminSalesFunnel(days: 7 | 30 | 90, paidCheckouts: PaidCheckout[], productNames: Map<string, string>, paidLegacyOrders = new Map<string, string[]>(), now = new Date()) {
   const db = createServiceClient()
-  const { currentStart } = resolveDateWindow(`${days}d`)
+  const { currentStart } = resolveDateWindow(`${days}d`, now)
   const events: EventRow[] = []
   const pageSize = 1000
   const limit = 15000
   // The reporting period is fixed while paging. If it exceeds the supported
   // volume, surface an unavailable result instead of publishing partial totals.
-  const end = new Date().toISOString()
+  const end = now.toISOString()
   for (let offset = 0; offset <= limit; offset += pageSize) {
     const result = await db.from('analytics_events').select('session_id,event_name,page_url,event_properties')
       .in('event_name', eventNames).not('session_id', 'is', null)
@@ -122,5 +127,5 @@ export async function readAdminSalesFunnel(days: 7 | 30 | 90, paidCheckouts: Pai
     if (events.length > limit) throw new Error('FUNNEL_LIMIT')
     if (result.data.length < pageSize) break
   }
-  return buildAdminSalesFunnel(events, paidCheckouts, productNames)
+  return buildAdminSalesFunnel(events, paidCheckouts, productNames, paidLegacyOrders)
 }

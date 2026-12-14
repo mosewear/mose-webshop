@@ -34,11 +34,20 @@ export async function readAllAdminRows(table: string, select: string, key: strin
   }
 }
 
-export async function readAdminOrderOverview({ allowOtherCurrencies = false } = {}) {
+type AdminOrderSnapshot = { shopify_order_id: string; snapshot: unknown; synced_at: string }
+
+export function readAdminOrderSnapshots(): Promise<AdminOrderSnapshot[]> {
+  return readAllAdminRows('shopify_order_snapshots', 'shopify_order_id,snapshot,synced_at', 'shopify_order_id')
+}
+
+export async function readAdminOrderOverview({
+  allowOtherCurrencies = false,
+  snapshots: sharedSnapshots,
+}: { allowOtherCurrencies?: boolean; snapshots?: Promise<AdminOrderSnapshot[]> } = {}) {
   const all = readAllAdminRows
   const [legacy, snapshots, refunds, production] = await Promise.all([
     all('orders', 'id,user_id,email,status,payment_status,total,delivery_method,shipping_address,tracking_code,label_url,created_at,updated_at,checkout_started_at,paid_at,payment_method', 'id'),
-    all('shopify_order_snapshots', 'shopify_order_id,snapshot,synced_at', 'shopify_order_id'),
+    sharedSnapshots ?? readAdminOrderSnapshots(),
     all('returns', 'id,order_id,status,refund_amount,mollie_refund_id,stripe_refund_id,mollie_refund_status,stripe_refund_status,refunded_at', 'id'),
     all('tapstitch_latest_production','shopify_order_id,supplier_order_id,shopify_order_name,status,header_text,source_url,observed_at,run_id','shopify_order_id'),
   ])
@@ -143,7 +152,7 @@ export function normalizeShopifyAdminOrder(row: {snapshot:unknown;synced_at:stri
     const someTransport=activeLines.some(l=>inTransport(l)>0)
     const status=o.cancelledAt ? 'cancelled' : delivered ? 'delivered' : allTransport ? 'shipped' : someTransport ? 'partially_shipped' : o.displayFulfillmentStatus==='FULFILLED' ? 'fulfilled' : 'processing'
 
-    return {id:o.id, source:'shopify', name:o.name,email:meta.email ?? '', user_id:null,
+    return {id:o.id, source:'shopify', name:o.name, test:o.test === true,email:meta.email ?? '', user_id:null,
       status, payment_status:(o.displayFinancialStatus ?? 'unknown').toLowerCase(),
       total:Number(o.currentTotalPriceSet.shopMoney.amount), currency:o.currencyCode,
       revenue:paid ? Number(meta.netPaymentSet.shopMoney.amount) : 0,
