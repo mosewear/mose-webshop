@@ -105,7 +105,7 @@ export default function DocumentShell({
 }: Readonly<{
   children: React.ReactNode;
   locale: string;
-  brandTheme?: 'zand';
+  brandTheme?: 'espresso';
 }>) {
   // Preconnect to the Supabase Storage host so the very first product /
   // hero image starts streaming immediately, instead of paying a fresh

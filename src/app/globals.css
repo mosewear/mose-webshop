@@ -106,6 +106,7 @@
   --brand-accent: var(--brand-primary);
   --brand-accent-hover: var(--brand-primary-hover);
   --brand-on-accent: 255 255 255;
+  --brand-on-dark: var(--brand-accent);
   /* Fixed top chrome heights — SSR defaults, kept in sync at runtime by
      AnnouncementBannerClient (banner) and MainContentWrapper (header). */
   --announcement-banner-height: 40px; /* Mobile: py-2 (16px) + content (24px) */
@@ -119,14 +120,14 @@
   --cookie-consent-height: 0px;
 }
 
-/* Light brand fills use ink text. Links on light surfaces use a deeper sand tone. */
-html[data-brand-theme="zand"] {
-  --brand-primary: 111 81 53;
-  --brand-primary-hover: 80 59 35;
-  --brand-light: 245 243 238;
-  --brand-accent: 217 190 152;
-  --brand-accent-hover: 232 205 167;
-  --brand-on-accent: 20 21 19;
+html[data-brand-theme="espresso"] {
+  --brand-primary: 89 66 55;
+  --brand-primary-hover: 70 50 40;
+  --brand-light: 245 239 233;
+  --brand-accent: 89 66 55;
+  --brand-accent-hover: 73 53 44;
+  --brand-on-accent: 255 248 239;
+  --brand-on-dark: 224 200 179;
 }
 
 @media (min-width: 768px) {

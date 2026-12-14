@@ -26,6 +26,7 @@ const config: Config = {
         'brand-accent': 'rgb(var(--brand-accent) / <alpha-value>)',
         'brand-accent-hover': 'rgb(var(--brand-accent-hover) / <alpha-value>)',
         'brand-on-accent': 'rgb(var(--brand-on-accent) / <alpha-value>)',
+        'brand-on-dark': 'rgb(var(--brand-on-dark) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],

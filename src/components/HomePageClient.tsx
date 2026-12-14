@@ -172,7 +172,7 @@ export default function HomePageClient({
             <h1 id="home-hero-title" className="mb-3 font-display text-[clamp(30px,8.5vw,44px)] leading-[1.02] tracking-tight text-white sm:text-5xl lg:mb-5 lg:text-[clamp(40px,5.2vw,84px)]">
               {homepageSettings?.hero_title_line1 || t('hero.title1')}
               <br />
-              <span className="text-brand-accent">{homepageSettings?.hero_title_line2 || t('hero.title2')}</span>
+              <span className="text-brand-on-dark">{homepageSettings?.hero_title_line2 || t('hero.title2')}</span>
             </h1>
             <p className="mb-4 max-w-[38ch] text-[13px] font-medium leading-relaxed text-white lg:mb-7 lg:max-w-[34ch] lg:text-base xl:text-lg">
               {homepageSettings?.hero_subtitle || t('hero.subtitle')}
@@ -477,7 +477,7 @@ export default function HomePageClient({
                 <div aria-hidden="true" className="absolute inset-0 border-2 md:border-4 border-brand-primary pointer-events-none" />
               </div>
 
-              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-brand-accent border-2 border-black p-3 md:p-8 flex items-center justify-center">
+              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-brand-light border-2 border-black p-3 md:p-8 flex items-center justify-center">
                 <Image
                   src="/logomose.png"
                   alt="MOSE Logo"
