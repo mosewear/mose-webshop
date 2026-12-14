@@ -104,7 +104,7 @@ export default function CookieConsent() {
                 {t('description')}{' '}
                 <Link
                   href="/privacy"
-                  className="text-brand-primary hover:underline font-semibold"
+                  className="text-brand-accent underline underline-offset-2 font-semibold"
                 >
                   {t('privacyLink')}
                 </Link>
