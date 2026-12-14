@@ -123,7 +123,7 @@ export default function AnnouncementBannerClient({ enabled, config, messages }: 
   const BannerContent = (
     <div
       id="announcement-banner"
-      className="fixed top-0 left-0 right-0 z-50 bg-brand-primary text-white"
+      className="fixed top-0 left-0 right-0 z-50 bg-brand-accent text-brand-on-accent"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -133,7 +133,7 @@ export default function AnnouncementBannerClient({ enabled, config, messages }: 
           {messages.length > 1 && (
             <button
               onClick={handlePrev}
-              className="flex-shrink-0 p-1.5 hover:bg-white/10 transition-colors rounded hidden lg:flex items-center justify-center"
+              className="flex-shrink-0 p-1.5 hover:bg-brand-on-accent/10 transition-colors rounded hidden lg:flex items-center justify-center"
               aria-label={t('previous')}
             >
               <ChevronLeft className="w-4 h-4" />
@@ -190,8 +190,8 @@ export default function AnnouncementBannerClient({ enabled, config, messages }: 
                     }}
                     className={`h-2 rounded-full transition-all ${
                       index === currentIndex
-                        ? 'bg-white w-6'
-                        : 'bg-white/40 hover:bg-white/60 w-2'
+                        ? 'bg-brand-on-accent w-6'
+                        : 'bg-brand-on-accent/40 hover:bg-brand-on-accent/60 w-2'
                     }`}
                     aria-label={t('goTo', { index: index + 1 })}
                   />
@@ -203,7 +203,7 @@ export default function AnnouncementBannerClient({ enabled, config, messages }: 
             {messages.length > 1 && (
               <button
                 onClick={handleNext}
-                className="flex-shrink-0 p-1.5 hover:bg-white/10 transition-colors rounded hidden lg:flex items-center justify-center"
+                className="flex-shrink-0 p-1.5 hover:bg-brand-on-accent/10 transition-colors rounded hidden lg:flex items-center justify-center"
                 aria-label={t('next')}
               >
                 <ChevronRight className="w-4 h-4" />
@@ -214,7 +214,7 @@ export default function AnnouncementBannerClient({ enabled, config, messages }: 
             {config.dismissable && (
               <button
                 onClick={handleDismiss}
-                className="flex-shrink-0 p-1 md:p-1.5 hover:bg-white/10 transition-colors rounded"
+                className="flex-shrink-0 p-1 md:p-1.5 hover:bg-brand-on-accent/10 transition-colors rounded"
                 aria-label={t('dismiss')}
               >
                 <X className="w-4 h-4" />

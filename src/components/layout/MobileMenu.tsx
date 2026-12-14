@@ -319,7 +319,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenSearch }: MobileMenu
               {mounted && itemCount > 0 && (
                 <span
                   aria-hidden="true"
-                  className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center bg-brand-primary px-1 text-[10px] font-bold leading-none text-black"
+                  className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center bg-brand-accent px-1 text-[10px] font-bold leading-none text-brand-on-accent"
                 >
                   {itemCount > 99 ? '99+' : itemCount}
                 </span>
@@ -358,7 +358,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenSearch }: MobileMenu
         {/* [3] BELOFTE — zwarte tekst op merkgroen (6,7:1). Wit haalde 3,13:1. */}
         <div
           role="note"
-          className="flex h-9 flex-shrink-0 items-center justify-center border-b-2 border-black bg-brand-primary px-3 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-black"
+          className="flex h-9 flex-shrink-0 items-center justify-center border-b-2 border-black bg-brand-accent px-3 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-brand-on-accent"
         >
           {belofte}
         </div>

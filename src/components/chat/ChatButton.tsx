@@ -329,8 +329,8 @@ export default function ChatButton() {
             onClick={handleToggle}
             className={`chat-knop group relative flex items-center justify-center rounded-full transition-transform duration-200 hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-black/70 focus-visible:ring-offset-2 ${
               isOpen
-                ? 'hidden h-14 w-14 bg-black text-brand-primary md:flex'
-                : 'h-[60px] w-[60px] bg-brand-primary text-white md:h-14 md:w-auto md:gap-2.5 md:px-6'
+                ? 'hidden h-14 w-14 bg-black text-brand-accent md:flex'
+                : 'h-[60px] w-[60px] bg-brand-accent text-brand-on-accent md:h-14 md:w-auto md:gap-2.5 md:px-6'
             } ${!isOpen && magPulseren ? 'chat-knop-pulse' : ''}`}
             aria-label={isOpen ? t('close') : t('launcher')}
             aria-expanded={isOpen}

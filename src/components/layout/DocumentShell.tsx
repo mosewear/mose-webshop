@@ -101,9 +101,11 @@ export function documentMetadata(locale: string): Metadata {
 export default function DocumentShell({
   children,
   locale,
+  brandTheme,
 }: Readonly<{
   children: React.ReactNode;
   locale: string;
+  brandTheme?: 'zand';
 }>) {
   // Preconnect to the Supabase Storage host so the very first product /
   // hero image starts streaming immediately, instead of paying a fresh
@@ -121,7 +123,7 @@ export default function DocumentShell({
     : null
 
   return (
-    <html lang={locale} className={`${anton.variable} ${montserrat.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} className={`${anton.variable} ${montserrat.variable}`} data-scroll-behavior="smooth" data-brand-theme={brandTheme} suppressHydrationWarning>
       <head>
         {/* Connection warm-up to Supabase Storage (used for every product +
             editorial image). Both hints are kept: dns-prefetch is a cheap

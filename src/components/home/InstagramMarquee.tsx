@@ -483,7 +483,7 @@ function Tile({
         {post.is_pinned && (
           <div
             aria-hidden="true"
-            className="absolute top-2 left-2 bg-brand-primary text-black border-2 border-black px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider z-[2]"
+            className="absolute top-2 left-2 bg-brand-accent text-brand-on-accent border-2 border-black px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider z-[2]"
           >
             Pin
           </div>

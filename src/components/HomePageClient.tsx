@@ -51,24 +51,34 @@ export default function HomePageClient({
   const categories = initialCategories
 
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set())
-  // Versioned lossless masters avoid recompressing already-lossy WebP sources
-  // and invalidate the old 30-day image cache without changing custom uploads.
-  const desktopFallback = '/photoshoot/mose-hoodies-desktop.webp'
-  const mobileFallback = '/photoshoot/mose-hoodies-mobile.webp'
+  const desktopFallback = '/photoshoot/mose-zand-desktop.webp'
+  const mobileFallback = '/photoshoot/mose-zand-mobile.webp'
   const desktopSetting = homepageSettings?.hero_image_url
   const mobileSetting = homepageSettings?.hero_image_url_mobile
+  // Existing default photos migrate to the new art direction. Custom images set in the admin still take precedence.
+  const previousDesktop = [
+    '/campaign/mose-hero-desktop-2026-10.webp',
+    '/campaign/mose-hero-desktop-hq-2026-11.png',
+    '/photoshoot/mose-hoodies-desktop.webp',
+    'https://bsklcgeyvdsxjxvmghbp.supabase.co/storage/v1/object/public/images/collection-restore-2026-12-13/DSC01910.webp',
+  ]
+  const previousMobile = [
+    '/campaign/mose-hero-mobile-2026-10.webp',
+    '/campaign/mose-hero-mobile-hq-2026-11.png',
+    '/photoshoot/mose-hoodies-mobile.webp',
+    'https://bsklcgeyvdsxjxvmghbp.supabase.co/storage/v1/object/public/images/collection-restore-2026-12-13/DSC01929.webp',
+  ]
   const [heroDesktopSrc, setHeroDesktopSrc] = useState(
-    !desktopSetting || ['/campaign/mose-hero-desktop-2026-10.webp', '/campaign/mose-hero-desktop-hq-2026-11.png'].includes(desktopSetting) ? desktopFallback : desktopSetting,
+    !desktopSetting || previousDesktop.includes(desktopSetting) ? desktopFallback : desktopSetting,
   )
   const [heroMobileSrc, setHeroMobileSrc] = useState(
-    !mobileSetting || ['/campaign/mose-hero-mobile-2026-10.webp', '/campaign/mose-hero-mobile-hq-2026-11.png'].includes(mobileSetting) ? mobileFallback : mobileSetting,
+    !mobileSetting || previousMobile.includes(mobileSetting) ? mobileFallback : mobileSetting,
   )
-  // A picture selects one art-directed source before downloading the hero.
-  // object-cover can scale the image wider than the viewport. Account for the
-  // tallest hero (820px desktop / 760px mobile), so high-density screens do
-  // not receive a source sized only for the narrower visible crop.
-  const desktopHero = getImageProps({ src: heroDesktopSrc, alt: '', fill: true, sizes: '(min-width: 1458px) 100vw, 1458px', quality: 95 }).props
-  const mobileHero = getImageProps({ src: heroMobileSrc, alt: t('hero.imageAlt'), fill: true, sizes: '(max-width: 506px) 507px, 100vw', quality: 95 }).props
+  const usesZandDesktop = heroDesktopSrc === desktopFallback
+  const usesZandMobile = heroMobileSrc === mobileFallback
+  // The two local WebPs are already compressed for their chosen crops. Custom uploads keep Next image optimisation.
+  const desktopHero = getImageProps({ src: heroDesktopSrc, alt: '', fill: true, sizes: '(min-width: 1458px) 100vw, 1458px', quality: 95, unoptimized: usesZandDesktop }).props
+  const mobileHero = getImageProps({ src: heroMobileSrc, alt: t('hero.imageAlt'), fill: true, sizes: '(max-width: 506px) 507px, 100vw', quality: 95, unoptimized: usesZandMobile }).props
 
   const [storyImageSrc, setStoryImageSrc] = useState(homepageSettings?.story_image_url || '/photoshoot/mose-hoodies-story.webp')
 
@@ -138,14 +148,14 @@ export default function HomePageClient({
         style={{ height: 'calc(100svh - var(--announcement-banner-height, 0px) - var(--header-total-height, 0px))' }}
       >
         <picture>
-          <source media="(min-width: 1024px)" srcSet={desktopHero.srcSet} sizes={desktopHero.sizes} />
+          <source media="(min-width: 1024px)" srcSet={desktopHero.srcSet ?? desktopHero.src} sizes={desktopHero.sizes} />
           {/* getImageProps keeps Next image optimisation while picture avoids loading both crops. */}
           <img
             {...mobileHero}
             alt={t('hero.imageAlt')}
             loading="eager"
             fetchPriority="high"
-            className="object-cover object-top"
+            className={`object-cover ${usesZandMobile ? 'object-[center_34%]' : 'object-top'} ${usesZandDesktop ? 'lg:object-[center_46%]' : 'lg:object-top'}`}
             onError={() => {
               setHeroDesktopSrc(desktopFallback)
               setHeroMobileSrc(mobileFallback)
@@ -162,7 +172,7 @@ export default function HomePageClient({
             <h1 id="home-hero-title" className="mb-3 font-display text-[clamp(30px,8.5vw,44px)] leading-[1.02] tracking-tight text-white sm:text-5xl lg:mb-5 lg:text-[clamp(40px,5.2vw,84px)]">
               {homepageSettings?.hero_title_line1 || t('hero.title1')}
               <br />
-              <span className="text-brand-primary">{homepageSettings?.hero_title_line2 || t('hero.title2')}</span>
+              <span className="text-brand-accent">{homepageSettings?.hero_title_line2 || t('hero.title2')}</span>
             </h1>
             <p className="mb-4 max-w-[38ch] text-[13px] font-medium leading-relaxed text-white lg:mb-7 lg:max-w-[34ch] lg:text-base xl:text-lg">
               {homepageSettings?.hero_subtitle || t('hero.subtitle')}
@@ -202,7 +212,7 @@ export default function HomePageClient({
             - Icoon (3e kolom) klein genoeg om gelijk te ogen met cijfers
               uit kolom 1 + 2.
       */}
-      <section className="bg-brand-primary text-white border-y-2 border-black py-10 md:py-14">
+      <section className="bg-brand-accent text-brand-on-accent border-y-2 border-black py-10 md:py-14">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-3 gap-3 sm:gap-4 md:gap-8 text-center">
             <div>
@@ -375,7 +385,7 @@ export default function HomePageClient({
             {/* Text Content */}
             <div className="space-y-8">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary text-white font-bold uppercase tracking-[0.2em] text-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-accent text-brand-on-accent font-bold uppercase tracking-[0.2em] text-sm">
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                 </svg>
@@ -467,7 +477,7 @@ export default function HomePageClient({
                 <div aria-hidden="true" className="absolute inset-0 border-2 md:border-4 border-brand-primary pointer-events-none" />
               </div>
 
-              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-brand-primary border-2 border-black p-3 md:p-8 flex items-center justify-center">
+              <div className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-brand-accent border-2 border-black p-3 md:p-8 flex items-center justify-center">
                 <Image
                   src="/logomose.png"
                   alt="MOSE Logo"
@@ -492,9 +502,9 @@ export default function HomePageClient({
       {/* Newsletter CTA — flat brutalist statement-blok. Geen gradient,
           geen blurry blob-decoraties, geen glass-icon. Subtiele claw
           watermark blijft (scoort op merkidentiteit), maar de rest gaat
-          naar een wit-canvas op groen flat blok met 4px zwarte border-t
+          naar een vlak in de accentkleur met 4px zwarte border-t
           die het visueel "afhakt" van de FAQ erboven. */}
-      <section className="relative py-16 md:py-24 px-4 bg-brand-primary border-t-4 border-black overflow-hidden">
+      <section className="relative py-16 md:py-24 px-4 bg-brand-accent border-t-4 border-black overflow-hidden">
         {/* Subtiele claw watermark — blijft als merksignatuur. */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.06]">
           <Image
@@ -518,11 +528,11 @@ export default function HomePageClient({
             <Mail className="w-8 h-8 md:w-10 md:h-10 text-white" strokeWidth={2} aria-hidden="true" />
           </div>
 
-          <h2 className="font-display text-4xl md:text-6xl text-white mb-6 tracking-tight uppercase">
+          <h2 className="font-display text-4xl md:text-6xl text-brand-on-accent mb-6 tracking-tight uppercase">
             {homepageSettings?.newsletter_title || t('newsletter.title')}
           </h2>
 
-          <p className="text-base md:text-xl text-white mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-xl text-brand-on-accent mb-10 md:mb-12 max-w-2xl mx-auto leading-relaxed">
             {homepageSettings?.newsletter_description1 || t('newsletter.description')}
             <br />
             <span className="font-bold">{homepageSettings?.newsletter_description2 || t('newsletter.noSpam')}</span>
@@ -574,7 +584,7 @@ export default function HomePageClient({
               </button>
             </div>
 
-            <p className="text-white/80 text-xs md:text-sm mt-6 flex items-center justify-center gap-2 uppercase tracking-[0.15em] font-semibold">
+            <p className="text-brand-on-accent/80 text-xs md:text-sm mt-6 flex items-center justify-center gap-2 uppercase tracking-[0.15em] font-semibold">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
               </svg>
