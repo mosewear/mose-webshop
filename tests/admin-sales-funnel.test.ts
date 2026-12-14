@@ -35,4 +35,15 @@ describe('admin sales funnel', () => {
     expect(result.campaigns).toEqual([])
     expect(result.products).toEqual([])
   })
+  it('only credits legacy purchase events tied to an authoritative paid order', () => {
+    const source = buildAdminSalesFunnel([
+      event('one', 'product_view', { product_id: 'tee' }),
+      event('one', 'purchase', { order_id: 'confirmed' }),
+      event('one', 'purchase', { order_id: 'confirmed' }),
+      event('two', 'purchase', { order_id: 'unpaid' }),
+    ], [], names, new Map([['confirmed', ['tee']]]))
+    expect(source.total.paid).toBe(1)
+    expect(source.products.find(row => row.id === 'tee')).toMatchObject({ viewed: 1, paid: 1 })
+  })
+
 })

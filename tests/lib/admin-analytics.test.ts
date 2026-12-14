@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({ overview: vi.fn(), rows: vi.fn() }))
 vi.mock('@/lib/admin-order-overview', () => ({ readAdminOrderOverview: mocks.overview, readAllAdminRows: mocks.rows }))
 vi.mock('@/lib/shopify/client', () => ({ admin: vi.fn() }))
-import { buildAdminAnalytics, readAdminAnalytics } from '@/lib/admin-analytics'
+import { buildAdminAnalytics, combineBehaviorProducts, readAdminAnalytics } from '@/lib/admin-analytics'
 import { computePeriodStats, resolveDateWindow } from '@/lib/admin-order-metrics'
 const now = new Date('2026-10-29T22:00:00Z')
 const order = (extra = {}) => ({ id: '1', source: 'shopify', status: 'processing', payment_status: 'paid', total: 658, revenue: 0.01, checkout_started_at: null, created_at: '2026-10-29T21:00:00Z', email: 'customer@example.com', ...extra })
@@ -44,4 +44,20 @@ describe('combined order analytics', () => {
     expect(data.topProducts).toEqual([{ product_id: 'hoodie', product_name: 'MOSE Hoodie', total_quantity: 1 }])
     expect(data.stats.totalRevenue).toBe(0.01)
   })
+  it('keeps paid Shopify orders and sold units visible when session tracking is unavailable', () => {
+    const result = buildAdminAnalytics([
+      order({ id: 'real', name: '#1004', revenue: 74 }),
+      order({ id: 'excluded', test: true, revenue: 12 }),
+    ], [
+      { order_id: 'real', product_id: 'hoodie', product_name: 'Essential Hoodie', quantity: 1 },
+      { order_id: 'excluded', product_id: 'tee', product_name: 'Tee', quantity: 1 },
+    ], 7, now)
+    expect(result.recentPaidOrders).toMatchObject([{ reference: '#1004', revenue: 74 }])
+    expect(result.stats.totalRevenue).toBe(74)
+    expect(combineBehaviorProducts(result.soldProducts, null)).toEqual([
+      { product_id: 'hoodie', product_name: 'Essential Hoodie', purchases: 1, views: null, add_to_carts: null,
+        add_to_cart_rate: null, purchase_rate: null },
+    ])
+  })
+
 })

@@ -5,23 +5,28 @@ import { createClient } from '@/lib/supabase/client'
 import { ArrowLeft, TrendingUp, Eye, ShoppingCart, Package, Play, MousePointer, MessageCircle, MapPin, RefreshCw } from 'lucide-react'
 import Link from 'next/link'
 import { formatBedrag } from '@/lib/format-price'
+import { resolveDateWindow } from '@/lib/admin-order-metrics'
+import type { AdminSalesFunnel } from '@/lib/admin-sales-funnel'
 
 interface ProductPerformance {
   product_id: string
   product_name: string
-  views: number
-  add_to_carts: number
+  views: number | null
+  add_to_carts: number | null
   purchases: number
-  add_to_cart_rate: number
-  purchase_rate: number
-  revenue: number
+  add_to_cart_rate: number | null
+  purchase_rate: number | null
 }
 
-interface FunnelStep {
-  step: string
-  count: number
-  percentage: number
+interface BehaviorSummary {
+  stats: { paidOrdersCount: number; totalRevenue: number }
+  funnel: AdminSalesFunnel | null
+  behaviorProducts: ProductPerformance[]
+  recentPaidOrders: { id: string; reference: string; url: string; date: string; revenue: number; status: string }[]
 }
+
+const displayCount = (value: number | null) => value === null ? '—' : String(value)
+const displayPercent = (value: number | null) => value === null ? '—' : value.toFixed(1) + '%'
 
 interface RecentEvent {
   id: string
@@ -136,22 +141,65 @@ interface ChatStats {
 export default function BehaviorAnalyticsPage() {
   const [loading, setLoading] = useState(true)
   const [timeRange, setTimeRange] = useState<'7d' | '30d' | '90d'>('30d')
-  const [productPerformance, setProductPerformance] = useState<ProductPerformance[]>([])
-  const [conversionFunnel, setConversionFunnel] = useState<FunnelStep[]>([])
+  const [summary, setSummary] = useState<BehaviorSummary | null>(null)
+  const [summaryError, setSummaryError] = useState('')
+  const [refreshVersion, setRefreshVersion] = useState(0)
   const [recentEvents, setRecentEvents] = useState<RecentEvent[]>([])
   const [chatStats, setChatStats] = useState<ChatStats | null>(null)
   const [eventFilter, setEventFilter] = useState<string>('all')
   const [feedRefreshing, setFeedRefreshing] = useState(false)
   const [feedLastUpdate, setFeedLastUpdate] = useState<Date | null>(null)
-  const supabase = createClient()
+  const supabase = useMemo(() => createClient(), [])
   const feedInFlight = useRef(false)
   const feedFailures = useRef(0)
   const nextFeedAttempt = useRef(0)
   const feedIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   useEffect(() => {
-    fetchAnalytics()
-  }, [timeRange])
+    const controller = new AbortController()
+    setLoading(true)
+    setSummary(null)
+    setSummaryError('')
+    const days = Number.parseInt(timeRange, 10)
+    async function loadSummary() {
+      try {
+        const response = await fetch('/api/admin/analytics?days=' + days, {
+          cache: 'no-store',
+          signal: controller.signal,
+        })
+        if (!response.ok) throw new Error('De cijfers konden niet worden geladen.')
+        const data = await response.json() as BehaviorSummary
+        if (!controller.signal.aborted) setSummary(data)
+      } catch {
+        if (!controller.signal.aborted) setSummaryError('De cijfers konden niet worden geladen. Probeer het opnieuw.')
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
+    }
+    void loadSummary()
+    return () => controller.abort()
+  }, [timeRange, refreshVersion])
+
+  useEffect(() => {
+    let active = true
+    const now = new Date()
+    const starts = [
+      resolveDateWindow('today', now).currentStart,
+      resolveDateWindow('7d', now).currentStart,
+      resolveDateWindow('30d', now).currentStart,
+    ]
+    async function loadChatStats() {
+      const results = await Promise.all(['chat_opened', 'chat_closed'].flatMap(event =>
+        starts.map(start => supabase.from('analytics_events').select('id', { count: 'exact', head: true })
+          .eq('event_name', event).gte('created_at', start.toISOString()).lte('created_at', now.toISOString())),
+      ))
+      if (!active || results.some(result => result.error)) return
+      const [opens_today, opens_7d, opens_30d, closes_today, closes_7d, closes_30d] = results.map(result => result.count ?? 0)
+      setChatStats({ opens_today, opens_7d, opens_30d, closes_today, closes_7d, closes_30d })
+    }
+    void loadChatStats()
+    return () => { active = false }
+  }, [supabase])
 
   // Poll only the lightweight "recent events" query — no need to re-run the
   // expensive funnel / performance RPCs every 15 seconds.
@@ -202,123 +250,15 @@ export default function BehaviorAnalyticsPage() {
   // De query levert al precies wat gevraagd is.
   const filteredEvents = recentEvents
 
-  const fetchAnalytics = async () => {
-    setLoading(true)
-    
-    try {
-      // 1. Get product performance
-      const { data: performance, error: perfError } = await supabase
-        .rpc('get_product_performance', {
-          p_start_date: getStartDate(),
-          p_end_date: new Date().toISOString(),
-        })
-      
-      if (perfError) {
-        console.error('Error fetching product performance:', perfError)
-      } else {
-        setProductPerformance(performance || [])
-      }
-      
-      // 2. Get conversion funnel
-      const { data: funnel, error: funnelError } = await supabase
-        .rpc('get_conversion_funnel', {
-          p_start_date: getStartDate(),
-          p_end_date: new Date().toISOString(),
-        })
-      
-      if (funnelError) {
-        console.error('Error fetching conversion funnel:', funnelError)
-      } else {
-        setConversionFunnel(funnel || [])
-      }
-      
-      // 3. Get recent events (for live feed)
-      const { data: events, error: eventsError} = await supabase
-        .from('analytics_events')
-        .select('id, created_at, event_name, event_properties, device_type, country_code')
-        .order('created_at', { ascending: false })
-        .limit(FEED_LIMIT)
-
-      if (eventsError) {
-        console.error('Error fetching recent events:', eventsError)
-      } else {
-        setRecentEvents(events || [])
-        setFeedLastUpdate(new Date())
-      }
-      
-      // 4. Get chat statistics
-      const today = new Date()
-      today.setHours(0, 0, 0, 0)
-      const todayStart = today.toISOString()
-      const now = new Date().toISOString()
-      const sevenDaysAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()
-      const thirtyDaysAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString()
-      
-      // Chat opens
-      const { count: opensToday } = await supabase
-        .from('analytics_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('event_name', 'chat_opened')
-        .gte('created_at', todayStart)
-        .lte('created_at', now)
-      
-      const { count: opens7d } = await supabase
-        .from('analytics_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('event_name', 'chat_opened')
-        .gte('created_at', sevenDaysAgo)
-        .lte('created_at', now)
-      
-      const { count: opens30d } = await supabase
-        .from('analytics_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('event_name', 'chat_opened')
-        .gte('created_at', thirtyDaysAgo)
-        .lte('created_at', now)
-      
-      // Chat closes
-      const { count: closesToday } = await supabase
-        .from('analytics_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('event_name', 'chat_closed')
-        .gte('created_at', todayStart)
-        .lte('created_at', now)
-      
-      const { count: closes7d } = await supabase
-        .from('analytics_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('event_name', 'chat_closed')
-        .gte('created_at', sevenDaysAgo)
-        .lte('created_at', now)
-      
-      const { count: closes30d } = await supabase
-        .from('analytics_events')
-        .select('*', { count: 'exact', head: true })
-        .eq('event_name', 'chat_closed')
-        .gte('created_at', thirtyDaysAgo)
-        .lte('created_at', now)
-      
-      setChatStats({
-        opens_today: opensToday || 0,
-        opens_7d: opens7d || 0,
-        opens_30d: opens30d || 0,
-        closes_today: closesToday || 0,
-        closes_7d: closes7d || 0,
-        closes_30d: closes30d || 0,
-      })
-      
-    } catch (error) {
-      console.error('Error fetching behavior analytics:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const getStartDate = () => {
-    const now = new Date()
-    const days = timeRange === '7d' ? 7 : timeRange === '30d' ? 30 : 90
-    return new Date(now.getTime() - days * 24 * 60 * 60 * 1000).toISOString()
-  }
+  const productPerformance = summary?.behaviorProducts ?? []
+  const measured = summary?.funnel?.total
+  const conversionFunnel = measured ? [
+    { label: 'Gemeten sessies', count: measured.sessions },
+    { label: 'Product bekeken', count: measured.viewed },
+    { label: 'In winkelmand', count: measured.added },
+    { label: 'Checkout gestart', count: measured.checkout },
+    { label: 'Gekoppeld aan aankoop', count: measured.paid },
+  ] : []
 
   if (loading) {
     return (
@@ -350,7 +290,7 @@ export default function BehaviorAnalyticsPage() {
                   <span className="hidden sm:inline">Winkelgedrag Analytics</span>
                   <span className="sm:hidden">Winkelgedrag</span>
                 </h1>
-                <p className="text-xs md:text-sm text-gray-600 mt-1">PRECIES zien wat klanten doen</p>
+                <p className="text-xs md:text-sm text-gray-600 mt-1">Gemeten sessies, betaalde bestellingen en netto-ontvangsten.</p>
               </div>
             </div>
             
@@ -503,50 +443,71 @@ export default function BehaviorAnalyticsPage() {
           </Link>
         </div>
 
-        {/* Conversion Funnel Chart */}
-        {conversionFunnel && conversionFunnel.length > 0 && (
-          <div className="bg-white border-2 border-gray-200 p-6 md:p-8">
-            <h2 className="text-2xl md:text-3xl font-display font-bold mb-6">User Journey Funnel</h2>
+        {summaryError && (
+          <div className="border border-red-300 bg-red-50 p-4 text-red-900" role="alert">
+            <p>{summaryError}</p>
+            <button type="button" className="mt-2 font-semibold underline" onClick={() => setRefreshVersion(value => value + 1)}>
+              Ververs de cijfers
+            </button>
+          </div>
+        )}
+        {summary && (
+          <section aria-labelledby="paid-orders-title" className="border-2 border-gray-200 bg-white p-4 md:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h2 id="paid-orders-title" className="text-xl font-bold">Betaalde bestellingen</h2>
+                <p className="mt-1 text-sm text-gray-600">Shopify en MOSE samen, op besteldatum. Netto na bevestigde terugbetalingen.</p>
+              </div>
+              <button type="button" className="text-sm font-semibold underline" onClick={() => setRefreshVersion(value => value + 1)}>Ververs de cijfers</button>
+            </div>
+            <p className="my-4 text-2xl font-bold">{summary.stats.paidOrdersCount} · {formatBedrag(summary.stats.totalRevenue)}</p>
+            {summary.recentPaidOrders.length > 0 && (
+              <ul className="divide-y divide-gray-200 border-t">
+                {summary.recentPaidOrders.map(order => (
+                  <li key={order.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+                    <Link href={order.url} className="font-semibold underline">{order.reference}</Link>
+                    <time dateTime={order.date}>{new Date(order.date).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'short', timeStyle: 'short' })}</time>
+                    <span>{formatBedrag(order.revenue)}{order.status === 'refunded' ? ' · terugbetaald' : order.status === 'partially_refunded' ? ' · deels terugbetaald' : ''}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {summary && !measured && (
+          <p role="status" className="border border-amber-300 bg-amber-50 p-4 text-sm">
+            De sessiecijfers zijn tijdelijk onbeschikbaar. De ordercijfers hierboven zijn wel geladen.
+          </p>
+        )}
+        {measured && (
+          <section aria-labelledby="funnel-title" className="bg-white border-2 border-gray-200 p-6 md:p-8">
+            <h2 id="funnel-title" className="text-2xl font-display font-bold">Winkelgedrag per sessie</h2>
+            <p className="mt-2 mb-6 text-sm text-gray-600">Een sessie telt per stap één keer mee. Aankopen tellen hier mee als de sessie aan een betaalde bestelling gekoppeld is.</p>
             <div className="space-y-4">
-              {conversionFunnel.map((step, index) => {
-                const prevStep = conversionFunnel[index - 1]
-                const dropOff = prevStep ? Number(prevStep.count) - Number(step.count) : 0
-                const dropOffRate = prevStep ? ((dropOff / Number(prevStep.count)) * 100).toFixed(1) : '0'
-                
+              {conversionFunnel.map(step => {
+                const percent = measured.sessions ? step.count * 100 / measured.sessions : 0
                 return (
-                  <div key={step.step}>
-                    <div className="flex flex-col md:flex-row md:items-center gap-3 mb-2">
-                      <div className="w-full md:w-40 text-sm font-bold text-gray-700">{step.step}</div>
-                      <div className="flex-1">
-                        <div className="bg-gray-200 h-12 flex items-center relative overflow-hidden border-2 border-gray-300">
-                          <div 
-                            className="absolute left-0 top-0 h-full bg-gradient-to-r from-brand-primary to-green-500 transition-all duration-500"
-                            style={{ width: `${Number(step.percentage)}%` }}
-                          ></div>
-                          <span className="relative z-10 ml-4 font-bold text-gray-900 text-lg">
-                            {String(step.count)} ({Number(step.percentage).toFixed(1)}%)
-                          </span>
-                        </div>
-                      </div>
+                  <div key={step.label} className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
+                    <span className="text-sm font-semibold md:w-48">{step.label}</span>
+                    <div className="relative flex h-10 flex-1 items-center overflow-hidden border border-gray-300 bg-gray-100">
+                      <div aria-hidden="true" className="absolute inset-y-0 left-0 bg-brand-primary/25" style={{ width: percent + '%' }} />
+                      <span className="relative px-3 text-sm font-bold">{step.count} ({percent.toFixed(1)}%)</span>
                     </div>
-                    {index > 0 && dropOff > 0 && (
-                      <div className="ml-0 md:ml-44 text-sm text-red-600 font-semibold">
-                        ⚠️ -{dropOff} users ({dropOffRate}% drop-off)
-                      </div>
-                    )}
                   </div>
                 )
               })}
             </div>
-          </div>
+          </section>
         )}
 
         {/* Product Performance Table - Mobile Optimized with Cards */}
         <div className="bg-white border-2 border-gray-200 p-4 md:p-6 lg:p-8">
           <h2 className="text-xl md:text-2xl lg:text-3xl font-display font-bold mb-4 md:mb-6 flex items-center gap-2 md:gap-3">
             <Package size={24} className="text-brand-primary md:w-7 md:h-7" />
-            Product Performance
+            Prestaties per product
           </h2>
+          <p className="mb-4 text-sm text-gray-600">Bekeken en in winkelmand zijn unieke sessies. De percentages gebruiken de gemeten sessies per product. Verkochte stuks komen uit de betaalde orderregels.</p>
           
           {productPerformance && productPerformance.length > 0 ? (
             <>
@@ -556,38 +517,36 @@ export default function BehaviorAnalyticsPage() {
                   <thead className="bg-gray-100">
                     <tr>
                       <th className="px-4 py-3 text-left text-xs font-bold uppercase border-b-2 border-gray-200">Product</th>
-                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Views</th>
-                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Add to Cart</th>
-                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Cart Rate</th>
-                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Purchases</th>
-                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Conv. Rate</th>
-                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Revenue</th>
+                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Bekeken</th>
+                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">In winkelmand</th>
+                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Mandpercentage</th>
+                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Verkochte stuks</th>
+                      <th className="px-4 py-3 text-right text-xs font-bold uppercase border-b-2 border-gray-200">Gemeten aankooppercentage</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {productPerformance.slice(0, 10).map((product, index) => (
+                    {productPerformance.map((product, index) => (
                       <tr key={product.product_id} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
                         <td className="px-4 py-3 text-sm font-semibold border-b border-gray-200">{product.product_name}</td>
                         <td className="px-4 py-3 text-sm text-right border-b border-gray-200">
                           <Eye size={14} className="inline mr-1" />
-                          {String(product.views)}
+                          {displayCount(product.views)}
                         </td>
                         <td className="px-4 py-3 text-sm text-right border-b border-gray-200">
                           <ShoppingCart size={14} className="inline mr-1" />
-                          {String(product.add_to_carts)}
+                          {displayCount(product.add_to_carts)}
                         </td>
                         <td className="px-4 py-3 text-sm text-right border-b border-gray-200">
                           <span className={`font-bold ${Number(product.add_to_cart_rate) > 10 ? 'text-green-600' : Number(product.add_to_cart_rate) > 5 ? 'text-yellow-600' : 'text-red-600'}`}>
-                            {Number(product.add_to_cart_rate).toFixed(1)}%
+                            {displayPercent(product.add_to_cart_rate)}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-sm text-right border-b border-gray-200">{String(product.purchases)}</td>
                         <td className="px-4 py-3 text-sm text-right border-b border-gray-200">
                           <span className={`font-bold ${Number(product.purchase_rate) > 2 ? 'text-green-600' : Number(product.purchase_rate) > 1 ? 'text-yellow-600' : 'text-red-600'}`}>
-                            {Number(product.purchase_rate).toFixed(1)}%
+                            {displayPercent(product.purchase_rate)}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-sm text-right font-bold border-b border-gray-200">{formatBedrag(Number(product.revenue))}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -596,43 +555,39 @@ export default function BehaviorAnalyticsPage() {
 
               {/* Mobile: Card view */}
               <div className="md:hidden space-y-3">
-                {productPerformance.slice(0, 10).map((product, index) => (
+                {productPerformance.map((product, index) => (
                   <div key={product.product_id} className="border-2 border-gray-200 p-4 bg-gray-50">
                     <div className="font-bold text-sm mb-3 text-gray-900">{product.product_name}</div>
                     <div className="grid grid-cols-2 gap-3 text-xs">
                       <div>
-                        <div className="text-gray-500 uppercase font-semibold mb-1">Views</div>
+                        <div className="text-gray-500 uppercase font-semibold mb-1">Bekeken</div>
                         <div className="font-bold text-gray-900">
                           <Eye size={12} className="inline mr-1" />
-                          {String(product.views)}
+                          {displayCount(product.views)}
                         </div>
                       </div>
                       <div>
-                        <div className="text-gray-500 uppercase font-semibold mb-1">Cart Rate</div>
+                        <div className="text-gray-500 uppercase font-semibold mb-1">Mandpercentage</div>
                         <div className={`font-bold ${Number(product.add_to_cart_rate) > 10 ? 'text-green-600' : Number(product.add_to_cart_rate) > 5 ? 'text-yellow-600' : 'text-red-600'}`}>
-                          {Number(product.add_to_cart_rate).toFixed(1)}%
+                          {displayPercent(product.add_to_cart_rate)}
                         </div>
                       </div>
                       <div>
-                        <div className="text-gray-500 uppercase font-semibold mb-1">Add to Cart</div>
+                        <div className="text-gray-500 uppercase font-semibold mb-1">In winkelmand</div>
                         <div className="font-bold text-gray-900">
                           <ShoppingCart size={12} className="inline mr-1" />
-                          {String(product.add_to_carts)}
+                          {displayCount(product.add_to_carts)}
                         </div>
                       </div>
                       <div>
-                        <div className="text-gray-500 uppercase font-semibold mb-1">Conv. Rate</div>
+                        <div className="text-gray-500 uppercase font-semibold mb-1">Gemeten aankooppercentage</div>
                         <div className={`font-bold ${Number(product.purchase_rate) > 2 ? 'text-green-600' : Number(product.purchase_rate) > 1 ? 'text-yellow-600' : 'text-red-600'}`}>
-                          {Number(product.purchase_rate).toFixed(1)}%
+                          {displayPercent(product.purchase_rate)}
                         </div>
                       </div>
                       <div>
-                        <div className="text-gray-500 uppercase font-semibold mb-1">Purchases</div>
+                        <div className="text-gray-500 uppercase font-semibold mb-1">Verkochte stuks</div>
                         <div className="font-bold text-gray-900">{String(product.purchases)}</div>
-                      </div>
-                      <div>
-                        <div className="text-gray-500 uppercase font-semibold mb-1">Revenue</div>
-                        <div className="font-bold text-brand-primary">{formatBedrag(Number(product.revenue))}</div>
                       </div>
                     </div>
                   </div>
@@ -640,7 +595,7 @@ export default function BehaviorAnalyticsPage() {
               </div>
             </>
           ) : (
-            <p className="text-gray-500 text-sm">Nog geen product performance data. Start met shoppen om data te verzamelen!</p>
+            <p className="text-gray-500 text-sm">Geen productgegevens in deze periode.</p>
           )}
         </div>
 
@@ -691,7 +646,7 @@ export default function BehaviorAnalyticsPage() {
         )}
 
         {/* Setup Instructions (if no data) */}
-        {(!conversionFunnel || conversionFunnel.length === 0) && (!productPerformance || productPerformance.length === 0) && (
+        {summary && measured?.sessions === 0 && productPerformance.length === 0 && (
           <div className="bg-yellow-50 border-2 border-yellow-300 p-6">
             <h3 className="text-lg font-bold text-yellow-900 mb-3">Setup Vereist</h3>
             <p className="text-sm text-yellow-800 mb-4">
