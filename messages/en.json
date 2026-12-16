@@ -374,9 +374,9 @@
     "shippingFree": "FREE",
     "total": "Total",
     "totalInclusive": "Incl. VAT & shipping",
-    "shippingAtCheckout": "Delivery options and shipping costs at checkout.",
-    "shippingAtCheckoutShort": "At checkout",
-    "subtotalInclusive": "Incl. VAT · excl. shipping",
+    "shippingAtCheckout": "Free tracked shipping.",
+    "shippingAtCheckoutShort": "Free",
+    "subtotalInclusive": "Incl. VAT · free shipping",
     "productionDelivery": "Delivery options and shipping costs are shown at checkout.",
     "freeShippingProgress": "€{amount} away from free shipping!",
     "freeShippingProgressMobile": "€{amount} to free shipping",
@@ -741,7 +741,7 @@
       "warranty": "Two-year manufacturer warranty against material and manufacturing defects.",
       "shippingBeforeCutoffAltijd": "Delivery options and shipping costs are shown at checkout.",
       "shippingAfterCutoffAltijd": "Delivery options and shipping costs are shown at checkout.",
-      "shippingAtCheckout": "Delivery options and shipping costs are shown at checkout."
+      "shippingAtCheckout": "Free tracked shipping."
     },
     "klarna": {
       "installment": "or 3× {amount} with Klarna, no interest"
@@ -806,7 +806,7 @@
     "free": "Free",
     "manufacturingFault": "For manufacturing defects",
     "shippingCost": "Under €{threshold}? Then you pay €{cost} shipping costs.",
-    "shippingAreasInternational": "We ship to the Netherlands, Belgium and the United States. Checkout shows which items can be delivered to your address.",
+    "shippingAreasInternational": "Choose your country and enter your address at checkout to check delivery availability.",
     "unitedStates": "United States",
     "sameConditionsNLBE": "We deliver to the Netherlands and Belgium. Some items are available in the Netherlands only; checkout shows availability.",
     "loading": "Loading...",
@@ -861,9 +861,9 @@
     "account": "account",
     "orUseTrack": "or use the track & trace link in your shipping confirmation.",
     "freeFromAltijd": "Always free",
-    "checkoutDelivery": "Tracked delivery",
-    "checkoutCosts": "At checkout",
-    "checkoutDeliveryBody": "You will see the available delivery options and full shipping costs at checkout, before you pay. Options depend on your items and delivery address."
+    "checkoutDelivery": "Free tracked shipping",
+    "checkoutCosts": "Free",
+    "checkoutDeliveryBody": "Shipping is free to every destination listed at checkout, with no minimum order. Local customs may charge import duties or taxes outside the EU."
   },
   "returns": {
     "title": "Return",
@@ -1703,7 +1703,7 @@
       }
     ],
     "answerVerzendingAltijd": "Available delivery options appear at checkout. Processing and delivery times can vary by item, and an order may arrive in separate parcels.",
-    "checkoutDelivery": "You will see the available delivery options and full shipping costs at checkout, before you pay. Options depend on your items and delivery address."
+    "checkoutDelivery": "Shipping is free to every destination listed at checkout, with no minimum order."
   },
   "contactPage": {
     "title": "CONTACT",

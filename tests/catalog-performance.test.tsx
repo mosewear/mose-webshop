@@ -124,7 +124,7 @@ it.each(['nl', 'en'] as const)('keeps the editorial supplier PDP orderable witho
     const doc = new DOMParser().parseFromString(html, 'text/html')
     expect(doc.querySelector('[data-pdp-main-atc]')?.hasAttribute('disabled')).toBe(false)
     expect(doc.body.textContent).not.toMatch(/op bestelling gemaakt|made.to.order|\d+[–-]\d+ werkdagen|morgen in huis|tomorrow/i)
-    expect(doc.body.textContent).toContain(locale === 'nl' ? 'Bezorgopties en verzendkosten' : 'Delivery options and shipping costs')
+    expect(doc.body.textContent).toContain(locale === 'nl' ? 'Altijd gratis verzending' : 'Free tracked shipping')
   } finally {
     vi.unstubAllEnvs()
   }

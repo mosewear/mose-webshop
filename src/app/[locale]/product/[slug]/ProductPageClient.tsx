@@ -35,7 +35,7 @@ import { trackProductView, trackAddToCart } from '@/lib/analytics'
 import { addToRecentlyViewed } from '@/lib/recentlyViewed'
 import { useTranslations, useLocale } from 'next-intl'
 import { Link as LocaleLink } from '@/i18n/routing'
-import { formatBedrag, formatPrice } from '@/lib/format-price'
+import { formatPrice } from '@/lib/format-price'
 import MarketProductPrice from '@/components/MarketProductPrice'
 import { SeasonalOfferNotice } from '@/components/campaign/SeasonalOfferBanner'
 import { useMoseUsPrices } from '@/hooks/useMoseUsPrices'
@@ -46,7 +46,6 @@ import { BLUR_DATA_URL } from '@/lib/blur-placeholder'
 import GiftCardProductView from '@/components/product/GiftCardProductView'
 import { vertaalKleur } from '@/lib/kleurnaam'
 import { productEditorialNl, careInstructionsNl } from '@/lib/product-editorial-nl'
-import { SHOPIFY_NL_SHIPPING } from '@/lib/shopify/shipping-policy'
 import { isPantsProductForSizeAdvice } from '@/lib/pants-size-advice'
 
 const supabase = createClient()
@@ -1164,8 +1163,8 @@ export default function ProductPage({ params, instagramSlot, initialProduct, ini
   const supplierFulfilled = isTapstitchProduct(product)
   const editorial = locale === 'nl' ? productEditorialNl[product.slug] : undefined
   const showDutchShipping = Boolean(editorial && process.env.NEXT_PUBLIC_SHOPIFY_CHECKOUT_ENABLED === 'true' && !usMarketPrice.isUs)
-  const nlShipping = `Nederland: ${formatBedrag(SHOPIFY_NL_SHIPPING.standard, 'nl')} verzending, gratis vanaf ${formatBedrag(SHOPIFY_NL_SHIPPING.freeFrom, 'nl')}.`
-  const supplierDelivery = locale === 'en' ? 'Delivery options and shipping costs are shown at checkout.' : 'Bezorgopties en verzendkosten staan bij het afrekenen.'
+  const nlShipping = tShipping('alwaysFreeShipping')
+  const supplierDelivery = tShipping('checkoutDelivery')
 
   if (product.is_gift_card) {
     return (

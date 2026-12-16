@@ -37,12 +37,12 @@ export default function PdpFaq({
 
   const items = supplierFulfilled ? (locale === 'en' ? [
     { question: 'How does this model fit?', answer: 'Use the model-specific size chart and product description. Compare the garment measurements with a similar item you already own.' },
-    { question: 'What are the shipping costs?', answer: 'Delivery options and shipping costs are shown at checkout.' },
+    { question: 'What are the shipping costs?', answer: 'Tracked shipping is free to every destination listed at checkout.' },
     { question: 'What makes this model different?', answer: 'See the product description for the fit, fabric and details selected for this MOSE model.' },
     { question: 'What if the size does not fit?', answer: 'See our returns policy or contact MOSE for help with your return.' },
   ] : [
     { question: 'Hoe valt dit model?', answer: 'Gebruik de maattabel en beschrijving van dit specifieke model. Vergelijk de kledingmaten met een vergelijkbaar kledingstuk dat je al hebt.' },
-    { question: 'Wat zijn de verzendkosten?', answer: 'Bezorgopties en verzendkosten staan bij het afrekenen.' },
+    { question: 'Wat zijn de verzendkosten?', answer: 'Verzending met tracking is gratis naar alle landen die je in de checkout kunt kiezen.' },
     { question: 'Wat maakt dit model bijzonder?', answer: 'Bekijk de productbeschrijving voor de pasvorm, stof en details van dit MOSE-model.' },
     { question: 'Wat als de maat niet past?', answer: 'Bekijk ons retourbeleid of neem contact op met MOSE voor hulp bij je retour.' },
   ]) : (t.raw('items') as Array<{ question: string; answer: string }>) || []
@@ -56,8 +56,7 @@ export default function PdpFaq({
   // op. Het hele antwoord wordt dan vervangen in plaats van de waarden ingevuld.
   const altijdGratis = isAltijdGratisUitWaarden(freeShippingThreshold, shippingCost)
   const fill = (text: string) => {
-    if (process.env.NEXT_PUBLIC_SHOPIFY_CHECKOUT_ENABLED === 'true' && text.includes('{freeShipping}')) return locale === 'en' ? 'Delivery options and shipping costs are shown at checkout, before you pay.' : 'Bezorgopties en verzendkosten staan bij het afrekenen, voordat je betaalt.'
-    if (altijdGratis && text.includes('{freeShipping}')) {
+    if ((altijdGratis || process.env.NEXT_PUBLIC_SHOPIFY_CHECKOUT_ENABLED === 'true') && text.includes('{freeShipping}')) {
       return t('answerVerzendingAltijd').replace('{returnDays}', String(returnDays))
     }
     return text

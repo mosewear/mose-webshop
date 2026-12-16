@@ -12,13 +12,11 @@ vi.mock('@/lib/settings', () => ({ getSiteSettings: async () => ({ shipping_cost
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => { const query = { select: () => query, in: () => query, eq: async () => ({ data: [] }), then: (resolve: (value: unknown) => void) => resolve({ data: [] }) }; return { from: () => query } } }))
 beforeEach(() => { vi.stubEnv('NEXT_PUBLIC_SHOPIFY_CHECKOUT_ENABLED', 'true'); state.items = [{ variantId: 'v', productId: 'p', name: 'Hoodie', color: 'Black', size: 'L', price: 79, quantity: 1, image: '/a.webp', isMadeToOrder: true, stock: 0 }] })
 afterEach(() => { cleanup(); vi.unstubAllEnvs() })
-it('defers physical delivery costs to Shopify without promising free shipping from legacy zero values', async () => {
+it('shows unconditional free shipping for physical Shopify items', async () => {
   render(<CartPage />)
-  await waitFor(() => expect(screen.getByText('Bij het afrekenen')).toBeInTheDocument())
-  expect(screen.queryByText('GRATIS')).not.toBeInTheDocument()
-  expect(screen.queryByText('Altijd gratis verzending')).not.toBeInTheDocument()
-  expect(screen.queryByText('Je krijgt gratis verzending!')).not.toBeInTheDocument()
-  expect(screen.getAllByText(/Incl. BTW · excl. verzending/).length).toBeGreaterThan(0)
+  await waitFor(() => expect(screen.getAllByText('Gratis').length).toBeGreaterThan(0))
+  expect(screen.queryByText('Bij het afrekenen')).not.toBeInTheDocument()
+  expect(screen.getAllByText(/Incl. btw · gratis verzending/).length).toBeGreaterThan(0)
 })
 it('keeps digital-only gift delivery free', async () => {
   state.items = [{ ...state.items[0], isGiftCard: true, giftCardAmount: 79 }]
