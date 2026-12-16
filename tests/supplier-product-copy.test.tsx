@@ -25,7 +25,7 @@ describe('supplier fulfilment promises', () => {
   it('keeps supplier and internal production details private', () => {
     const html = render(true)
     expect(html).not.toMatch(/Tapstitch|productiepartner|production partner|fulfilled by/i)
-    expect(html).toContain('Bezorgopties en verzendkosten staan bij het afrekenen')
+    expect(html).toContain('Verzending met tracking is gratis')
     expect(html).toContain('dit specifieke model')
     expect(html).not.toMatch(/overmorgen|DHL|fabrieksgarantie|Made in Groningen|MADE IN GRONINGEN/)
     expect(html).not.toContain('Gratis bezorging vanaf')

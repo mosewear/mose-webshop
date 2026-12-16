@@ -374,9 +374,9 @@
     "shippingFree": "GRATIS",
     "total": "Totaal",
     "totalInclusive": "Incl. BTW & verzending",
-    "shippingAtCheckout": "Bezorgopties en verzendkosten bij het afrekenen.",
-    "shippingAtCheckoutShort": "Bij het afrekenen",
-    "subtotalInclusive": "Incl. BTW · excl. verzending",
+    "shippingAtCheckout": "Gratis verzending met tracking.",
+    "shippingAtCheckoutShort": "Gratis",
+    "subtotalInclusive": "Incl. btw · gratis verzending",
     "productionDelivery": "Bezorgopties en verzendkosten staan bij het afrekenen.",
     "freeShippingProgress": "Nog €{amount} tot gratis verzending!",
     "freeShippingProgressMobile": "Nog €{amount} tot gratis verzending",
@@ -741,7 +741,7 @@
       "warranty": "Twee jaar fabrieksgarantie tegen materiaal- en fabricagefouten.",
       "shippingBeforeCutoffAltijd": "Bezorgopties en verzendkosten staan bij het afrekenen.",
       "shippingAfterCutoffAltijd": "Bezorgopties en verzendkosten staan bij het afrekenen.",
-      "shippingAtCheckout": "Bezorgopties en verzendkosten staan bij het afrekenen."
+      "shippingAtCheckout": "Gratis verzending met tracking."
     },
     "klarna": {
       "installment": "of 3× {amount} met Klarna, geen rente"
@@ -806,7 +806,7 @@
     "free": "Gratis",
     "manufacturingFault": "Bij fabricagefout",
     "shippingCost": "Onder €{threshold}? Dan betaal je €{cost} verzendkosten.",
-    "shippingAreasInternational": "We verzenden naar Nederland, België en de Verenigde Staten. De checkout toont welke artikelen op jouw adres bezorgd kunnen worden.",
+    "shippingAreasInternational": "Kies bij het afrekenen je land en adres om te zien of we daar bezorgen.",
     "unitedStates": "Verenigde Staten",
     "sameConditionsNLBE": "We leveren in Nederland en België. Sommige artikelen zijn alleen in Nederland beschikbaar; dit staat bij het afrekenen.",
     "loading": "Laden...",
@@ -861,9 +861,9 @@
     "account": "account",
     "orUseTrack": "of gebruik de track & trace link in je verzendbevestiging.",
     "freeFromAltijd": "Altijd gratis",
-    "checkoutDelivery": "Bezorging met tracking",
-    "checkoutCosts": "Bij afrekenen",
-    "checkoutDeliveryBody": "Je ziet de beschikbare bezorgopties en de volledige verzendkosten in de checkout, voordat je betaalt. De opties hangen af van je artikelen en afleveradres."
+    "checkoutDelivery": "Gratis verzending met tracking",
+    "checkoutCosts": "Gratis",
+    "checkoutDeliveryBody": "We verzenden gratis naar alle landen die je in de checkout kunt kiezen, zonder minimumbedrag. Buiten de EU kan de lokale douane invoerrechten of belastingen in rekening brengen."
   },
   "returns": {
     "title": "Retourneren",
@@ -1638,7 +1638,7 @@
       }
     ],
     "answerVerzendingAltijd": "Je ziet de beschikbare bezorgopties bij het afrekenen. De verwerking en levertijd kunnen per artikel verschillen; een bestelling kan in meerdere pakketten aankomen.",
-    "checkoutDelivery": "Je ziet de beschikbare bezorgopties en de volledige verzendkosten in de checkout, voordat je betaalt. De opties hangen af van je artikelen en afleveradres."
+    "checkoutDelivery": "We verzenden gratis naar alle landen die je in de checkout kunt kiezen, zonder minimumbedrag."
   },
   "contactPage": {
     "title": "CONTACT",

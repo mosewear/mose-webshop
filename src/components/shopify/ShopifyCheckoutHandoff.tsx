@@ -14,7 +14,6 @@ import { resolveStorefrontCountry } from '@/lib/shopify/us-market'
 import { formatBedrag } from '@/lib/format-price'
 import { useSeasonalOffer } from '@/components/campaign/SeasonalOfferBanner'
 import { activeSeasonalOffer, isSeasonalCode } from '@/lib/seasonal-offers'
-import { SHOPIFY_NL_SHIPPING } from '@/lib/shopify/shipping-policy'
 import { vertaalKleur } from '@/lib/kleurnaam'
 import {
   canRotateCheckoutAttempt, checkoutRedirectUrl, createShopifyCartSnapshot, getCartRevisionAttempt, getCheckoutAttempt,
@@ -27,7 +26,7 @@ const copy = {
   nl: {
     title: 'Veilig afrekenen', intro: 'Je rekent alle artikelen samen af in één betaling.',
     back: 'Terug naar je winkelmand', empty: 'Je winkelmand is nog leeg.', shop: 'Bekijk de collectie',
-    subtotal: 'Subtotaal', final: 'Korting en verzendkosten worden bij de volgende stap berekend. Je ziet het totaal vóór je betaalt.',
+    subtotal: 'Subtotaal', final: 'Je ziet eventuele kortingen en het totaalbedrag vóór je betaalt.',
     button: 'Veilig verder naar betalen', loading: 'Je bestelling voorbereiden…', hydrated: 'Je winkelmand laden…',
     preserved: 'Je winkelmand blijft bewaard.', retry: 'Afrekenen lukt nu niet. Probeer het opnieuw; je winkelmand is behouden.',
     pending: 'Je eerdere betaalpoging wordt nog gecontroleerd. Je winkelmand blijft bewaard. Probeer het later opnieuw.',
@@ -45,7 +44,7 @@ const copy = {
   en: {
     title: 'Secure checkout', intro: 'Pay for all your items together in one payment.',
     back: 'Back to your bag', empty: 'Your bag is empty.', shop: 'Shop the collection',
-    subtotal: 'Subtotal', final: 'Discounts and shipping are calculated in the next step. Review your total before you pay.',
+    subtotal: 'Subtotal', final: 'Review any discounts and your order total before you pay.',
     button: 'Continue to secure payment', loading: 'Preparing your order…', hydrated: 'Loading your bag…',
     preserved: 'Your bag will be saved.', retry: 'Checkout is currently unavailable. Please try again; your bag has been saved.',
     pending: 'Your earlier checkout is still being checked. Your bag has been saved. Please try again later.',
@@ -322,11 +321,7 @@ export function ShopifyCheckoutHandoff() {
           )}
           <p className="mt-3 text-sm leading-relaxed text-gray-700">{text.final}</p>
           <div className="my-5 space-y-2 border-y border-gray-200 py-4 text-sm">
-            {hasPhysicalItems ? <p>{buyerCountry === 'NL'
-              ? (locale === 'en'
-                ? `Netherlands shipping: ${formatBedrag(SHOPIFY_NL_SHIPPING.standard, locale)}. Free from ${formatBedrag(SHOPIFY_NL_SHIPPING.freeFrom, locale)}.`
-                : `Verzending in Nederland: ${formatBedrag(SHOPIFY_NL_SHIPPING.standard, locale)}. Gratis vanaf ${formatBedrag(SHOPIFY_NL_SHIPPING.freeFrom, locale)}.`)
-              : (locale === 'en' ? 'Shipping costs are shown before payment.' : 'Verzendkosten zie je vóór betaling.')}</p> : <p>{locale === 'en' ? 'Digital delivery by email. No shipping charge.' : 'Digitale levering per e-mail. Geen verzendkosten.'}</p>}
+            {hasPhysicalItems ? <p>{locale === 'en' ? 'Free tracked shipping to supported destinations.' : 'Gratis verzending met tracking naar onze bezorglanden.'}</p> : <p>{locale === 'en' ? 'Digital delivery by email. No shipping charge.' : 'Digitale levering per e-mail. Geen verzendkosten.'}</p>}
           </div>
           <div className="mb-5 space-y-4">
             <details className="group border-b border-gray-200 pb-4" open={promoCode.length > 0 || error === text.invalidPromo || error === text.benefitError}><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold [&::-webkit-details-marker]:hidden">{text.promo}<ChevronDown size={18} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" /></summary><label htmlFor="checkout-promo" className="sr-only">{text.promo}</label><input id="checkout-promo" value={promoCode} onChange={event => setPromoCode(event.target.value)} disabled={busy} maxLength={80} autoComplete="off" autoCapitalize="characters" placeholder={text.promoPlaceholder} className="mt-2 w-full border border-gray-500 bg-white px-3 py-3 text-base" aria-describedby="checkout-promo-note"/><p id="checkout-promo-note" className="mt-2 text-xs text-gray-600">{text.promoNote}</p></details>
